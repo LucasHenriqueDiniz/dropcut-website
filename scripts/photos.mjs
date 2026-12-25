@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 
 const out = process.argv[2];
 const root = path.resolve(import.meta.dirname, '../dist');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.woff2': 'font/woff2' };
 const server = createServer(async (request, response) => {
   let file = path.join(root, decodeURIComponent(new URL(request.url, 'http://x').pathname));
   if (file.endsWith('/')) file += 'index.html';
@@ -44,7 +44,7 @@ for (const [name, url] of [['pt', '/'], ['en', '/en/']]) {
     page.on('requestfailed', (request) => !/mp4/.test(request.url()) && problems.push(`failed ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`${response.status()} ${response.url()}`));
     // The menu of Windows 11, the full menu, the press at work and the chat.
-    for (const t of name.endsWith('pt') ? [1.9, 6.2, 9.6, 3.7] : [3.7]) {
+    for (const t of name.endsWith('pt') ? [1.9, 6.2, 9.6, 3.7] : [13]) {
       await page.goto(`${base}${url}?t=${t}`);
       await page.waitForTimeout(700);
       await page.screenshot({ path: `${out}/${name}-${size}-hero-${t}.jpg`, type: 'jpeg', quality: 86 });

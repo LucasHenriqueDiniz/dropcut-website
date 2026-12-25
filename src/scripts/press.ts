@@ -122,7 +122,7 @@ function enqueue(id: VideoId, target: number) {
 /** The video is ready: a new file in the folder and a new message in the chat. */
 function deliver(job: Job) {
   made += 1;
-  shelfAge = 0;
+  shelfAge = still ? 9 : 0;
   const label = job.fits ? name(job.id) : `${job.target}mb_${name(job.id)}`;
   shelf.hidden = false;
   shelf.className = `shelf thumb-${job.id}`;
