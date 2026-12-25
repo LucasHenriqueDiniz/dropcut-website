@@ -66,7 +66,7 @@ function box(node: HTMLElement): Box {
 }
 
 function measure() {
-  const unit = stage.offsetWidth / Number(getComputedStyle(hero).getPropertyValue('--w'));
+  const unit = stage.offsetHeight / Number(getComputedStyle(hero).getPropertyValue('--tall'));
   const wide = matchMedia('(min-width: 1001px)').matches;
   return {
     unit, wide, width: stage.offsetWidth, height: stage.offsetHeight, side: stage.getBoundingClientRect().left,
@@ -137,7 +137,7 @@ function drawFilm(t: number) {
   piston.style.transform = `scaleY(${1 + (down * hit) / piston.offsetHeight})`;
   const work = part(p, 1.43, 2.55);
   one('[data-bar]').style.transform = `scaleX(${p < 3.6 ? work : 0})`;
-  one('[data-percent]').textContent = `${Math.round((p < 3.6 ? work : 0) * 100)}%`;
+  one('[data-percent]').textContent = p > 1.43 && p < 2.6 ? `${Math.round(work * 100)}%` : `${size} MB`;
   const result = size - 1;
   count.textContent = `${Math.round(mix(409, result, ease(work)))} MB`;
 
