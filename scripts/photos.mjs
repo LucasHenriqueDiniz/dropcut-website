@@ -27,6 +27,25 @@ const base = `http://localhost:${server.address().port}`;
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 const report = [];
+const sections = [['como', '#how'], ['menu', '#menu'], ['cabe', '#fits'], ['baixar', '#download']];
+await mkdir(`${out}/compare`, { recursive: true });
+const scrollThrough = (page) => page.evaluate(async () => {
+  for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 140)); }
+  scrollTo(0, 0);
+});
+
+// The site as it is live, for the comparison.
+for (const [size, width, height] of [['1366', 1366, 768], ['390', 390, 780]]) {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: size === '390' ? 2 : 1, isMobile: width < 821, hasTouch: width < 821 });
+  const page = await context.newPage();
+  await page.goto('https://dropcut.pages.dev/', { waitUntil: 'networkidle' }).catch(() => {});
+  await page.waitForTimeout(2500);
+  await page.screenshot({ path: `${out}/compare/hoje-topo-${size}.jpg`, type: 'jpeg', quality: 84 });
+  await scrollThrough(page);
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${out}/compare/hoje-pagina-${size}.jpg`, type: 'jpeg', quality: 80, fullPage: true });
+  await context.close();
+}
 
 for (const [name, url] of [['1-pt', '/'], ['2-pt', '/2/'], ['1-en', '/en/'], ['2-en', '/en/2/']]) {
   for (const [size, width, height] of [['1366', 1366, 650], ['390', 390, 780], ['1920', 1920, 950], ['360', 360, 640], ['820', 820, 1100]]) {
@@ -39,19 +58,32 @@ for (const [name, url] of [['1-pt', '/'], ['2-pt', '/2/'], ['1-en', '/en/'], ['2
     page.on('pageerror', (error) => problems.push(String(error)));
     page.on('requestfailed', (request) => !/mp4/.test(request.url()) && problems.push(`failed ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`${response.status()} ${response.url()}`));
-    for (const t of name.endsWith('pt') ? [2.6, 5.4, 8.2, 9.2] : [2.6]) {
+    for (const t of name.endsWith('pt') ? [5.4, 8.2, 9.2, 2.6] : [2.6]) {
       await page.goto(`${base}${url}?t=${t}`);
       await page.waitForTimeout(700);
       await page.screenshot({ path: `${out}/${name}-${size}-hero-${t}.jpg`, type: 'jpeg', quality: 86 });
     }
     if (full) {
-      await page.evaluate(async () => {
-        for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); }
-        for (const video of document.querySelectorAll('[data-how] video')) { video.pause(); video.currentTime = 3; }
-        scrollTo(0, 0);
+      await scrollThrough(page);
+      await page.evaluate(() => {
+        const step = document.querySelectorAll('[data-how] button')[1];
+        step.click();
       });
-      await page.waitForTimeout(800);
+      await page.waitForTimeout(1300);
+      await page.evaluate(() => document.querySelector('[data-how] video').pause());
+      const option = { '1-pt': 'um', '2-pt': 'dois' }[name];
+      if (option) {
+        for (const [id, selector] of sections) {
+          await page.locator(selector).scrollIntoViewIfNeeded();
+          await page.waitForTimeout(id === 'como' ? 100 : 500);
+          await page.locator(selector).screenshot({ path: `${out}/compare/${option}-${id}-${size}.jpg`, type: 'jpeg', quality: 86 });
+        }
+        await page.evaluate(() => scrollTo(0, 0));
+        await page.waitForTimeout(400);
+        await page.screenshot({ path: `${out}/compare/${option}-topo-${size}.jpg`, type: 'jpeg', quality: 88 });
+      }
       await page.screenshot({ path: `${out}/${name}-${size}-page.jpg`, type: 'jpeg', quality: 84, fullPage: true });
+      if (option) await page.screenshot({ path: `${out}/compare/${option}-pagina-${size}.jpg`, type: 'jpeg', quality: 80, fullPage: true });
     }
     const facts = await page.evaluate(() => {
       const wide = [...document.querySelectorAll('body *')].filter((node) => {

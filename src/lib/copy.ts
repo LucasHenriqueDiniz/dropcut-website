@@ -32,7 +32,7 @@ const pt = {
   },
   menu: {
     title: 'Nem precisa abrir o programa.',
-    text: 'Clique com o botão direito em um vídeo, aponte para o DropCut e escolha o tamanho. O arquivo novo aparece ao lado do original, que fica como estava.',
+    text: 'Clique com o botão direito em um vídeo e escolha o tamanho. O arquivo novo aparece ao lado do original, que fica como estava.',
     tip: 'No Windows 11, o menu fica em “Mostrar mais opções”. Não gostou? Desligue nas configurações.',
     menuAlt: 'Menu do botão direito do Windows com a opção de comprimir com o DropCut',
     windowAlt: 'Janelinha do DropCut mostrando o progresso da compressão',
@@ -104,7 +104,7 @@ const en: typeof pt = {
   },
   menu: {
     title: 'You don’t even have to open it.',
-    text: 'Right-click a video, point at DropCut and pick the size. The new file shows up next to the original, which stays as it was.',
+    text: 'Right-click a video and pick the size. The new file shows up next to the original, which stays as it was.',
     tip: 'On Windows 11 the menu is under “Show more options”. Don’t want it? Turn it off in the settings.',
     menuAlt: 'The Windows right-click menu with the option to compress with DropCut',
     windowAlt: 'The small DropCut window showing the progress',

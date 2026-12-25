@@ -5,7 +5,7 @@ interface Props { lang: Lang; look: Look }
 const { lang, look } = Astro.props;
 const t = copy[lang].menu;
 ---
-<section class="band menu">
+<section class="band menu" id="menu">
   <Edge {look} color="--menu-bg" />
   <div class="shots">
     <img class="explorer" src={`/app/menu-${lang}.webp`} width="980" height="760" loading="lazy" alt={t.menuAlt} />
