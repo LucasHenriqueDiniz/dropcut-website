@@ -8,7 +8,7 @@ const other = lang === 'pt' ? 'en' : 'pt';
 <header class="top">
   <a class="brand" href={pathOf(lang)}><img src="/favicon.png" width="40" height="40" alt="" />DropCut</a>
   <nav>
-    <a class="wide" href="#how">{t.nav.how}</a>
+    <a class="wide" href="#menu">{t.nav.how}</a>
     <a class="wide" href="#fits">{t.nav.fits}</a>
     <a class="lang" href={pathOf(other)} hreflang={copy[other].html} lang={copy[other].html} aria-label={t.other.label}>{t.other.short}</a>
   </nav>
@@ -27,7 +27,6 @@ const other = lang === 'pt' ? 'en' : 'pt';
   @media (max-width: 760px) {
     nav .wide { display: none; }
   }
-  /* The press comes down from the top on the right, so the links stay on the left. */
   nav { flex: 1; margin-left: clamp(8px, 2vw, 32px); }
   .lang { margin-left: auto; }
 </style>

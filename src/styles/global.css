@@ -20,8 +20,8 @@
   --display: 'Anybody Variable', 'Figtree Variable', sans-serif;
   --title-weight: 850;
   --title-track: -0.03em;
-  --how-bg: #1f3fe0; --how-fg: #fff2d9; --how-hi: #ffc928;
-  --menu-bg: #ff6b4a; --menu-fg: #2a1a3e;
+  --menu-bg: #1f3fe0; --menu-fg: #fff2d9;
+  --extras-bg: #ff6b4a; --extras-fg: #2a1a3e;
   --fits-bg: #2a1a3e; --fits-fg: #fff2d9; --fits-hi: #4fd1a5;
   --get-bg: #ffc928; --get-fg: #2a1a3e;
   --faq-bg: #fff2d9; --faq-fg: #2a1a3e;

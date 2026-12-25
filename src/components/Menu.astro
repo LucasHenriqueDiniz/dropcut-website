@@ -1,34 +1,45 @@
 ---
 import { copy, type Lang } from '../lib/copy';
-import Edge from './Edge.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy[lang].menu;
 ---
-<section class="band menu" id="menu">
-  <Edge color="--menu-bg" />
+<section class="band where" id="menu">
+  <div class="text">
+    <h2>{t.title}</h2>
+    <div class="versions">
+      {t.versions.map((version, i) => <label><input type="radio" name="windows" value={i} checked={i === 0} /><span>{version}</span></label>)}
+    </div>
+    {t.steps.map((steps, i) => (
+      <ol class={i === 0 ? 'eleven' : 'ten'}>
+        {steps.map(([title, text], n) => <li><b aria-hidden="true">{n + 1}</b><span><strong>{title}</strong>{text}</span></li>)}
+      </ol>
+    ))}
+  </div>
   <div class="shots">
     <img class="explorer" src={`/app/menu-${lang}.webp`} width="780" height="768" loading="lazy" alt={t.menuAlt} />
     <img class="small" src={`/app/small-${lang}.webp`} width="1517" height="949" loading="lazy" alt={t.windowAlt} />
-  </div>
-  <div class="text">
-    <h2>{t.title}</h2>
-    <p>{t.text}</p>
-    <p>{t.tip}</p>
+    <p class="note">{t.note}</p>
   </div>
 </section>
 <style>
-  .menu { background: var(--menu-bg); color: var(--menu-fg); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
-  .shots { position: relative; padding-bottom: 9%; }
-  .explorer { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 4px var(--ink), 0 22px 0 -6px rgb(42 26 62 / 0.3); }
-  .small { position: absolute; right: -4%; bottom: 0; width: 50%; height: auto; border-radius: 16px; box-shadow: 0 0 0 4px var(--ink), 0 16px 0 -5px rgb(42 26 62 / 0.35); rotate: -2deg; }
-  h2 { font-size: clamp(1.9rem, 3.5vw, 3.4rem); }
-  .text p { margin-top: 1.1rem; max-width: 34em; font-size: 1.15rem; line-height: 1.5; }
-  .text p + p { font-size: 1.02rem; }
+  .where { padding-top: clamp(40px, 5vw, 72px); background: var(--menu-bg); color: var(--menu-fg); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .versions { margin-top: 1.6rem; display: inline-flex; gap: 6px; padding: 6px; border-radius: 22px; background: rgb(11 28 122 / 0.55); }
+  .versions input { position: absolute; opacity: 0; }
+  .versions span { display: grid; place-items: center; min-height: 48px; padding: 0 20px; border-radius: 16px; font-weight: 750; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .versions input:checked + span { background: var(--sunny); color: var(--ink); }
+  .versions input:focus-visible + span { outline: 3px solid var(--cream); outline-offset: 3px; }
+  ol { margin-top: 1.6rem; display: grid; gap: 20px; }
+  .where:has(input[value='0']:checked) .ten, .where:has(input[value='1']:checked) .eleven { display: none; }
+  li { display: flex; gap: 18px; align-items: flex-start; line-height: 1.4; font-size: 1.08rem; }
+  li b { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: var(--sunny); color: var(--ink); font: 900 1.6rem/1 var(--display); }
+  li strong { display: block; font-size: 1.3rem; line-height: 1.25; }
+  .shots { position: relative; }
+  .explorer { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 5px var(--ink), 0 20px 0 -4px rgb(11 28 122 / 0.6); }
+  .small { position: absolute; right: -3%; bottom: 58px; width: 46%; height: auto; border-radius: 16px; box-shadow: 0 0 0 4px var(--ink), 0 14px 0 -5px rgb(42 26 62 / 0.5); rotate: -2deg; }
+  .note { margin-top: 34px; font-size: 0.98rem; opacity: 0.88; }
   @media (max-width: 900px) {
-    .menu { grid-template-columns: 1fr; }
-    .text { order: -1; }
-    .small { right: -2%; width: 62%; }
-    .shots { padding-bottom: 16%; }
+    .where { grid-template-columns: 1fr; }
+    .small { width: 58%; bottom: 74px; }
   }
 </style>
