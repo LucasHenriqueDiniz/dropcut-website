@@ -66,7 +66,8 @@ export const REACTIONS: Record<VideoId, string> = { capybara: 'ðŸ›¹', zombie: 'ð
 export class Friends {
   private used = new Map<string, number>();
   private sent = new Map<string, number>();
-  constructor(private lang: Lang) {}
+  private lang: Lang;
+  constructor(lang: Lang) { this.lang = lang; }
 
   private next(kind: string, lines: readonly Line[]): Reply {
     const at = this.used.get(kind) ?? 0;
