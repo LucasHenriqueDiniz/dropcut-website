@@ -6,7 +6,7 @@ const FUR = { base: '#b0743f', dark: '#8c5730', deep: '#6f4326', light: '#cb9259
 const BLUE = '#1f3fe0';
 
 /** The space the drawing needs, with the feet at (0, 0). */
-export const WORKER = { left: -96, top: -322, width: 256, height: 330 };
+export const WORKER = { left: -96, top: -350, width: 256, height: 358 };
 
 function shape(g, color, draw) {
   g.fillStyle = color;

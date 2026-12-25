@@ -40,7 +40,7 @@ const files = Object.keys(FILES) as FileId[];
 
     <Chat {lang} />
 
-    <canvas class="worker" data-worker width="512" height="660" aria-hidden="true"></canvas>
+    <canvas class="worker" data-worker width="512" height="716" aria-hidden="true"></canvas>
 
     <div class="press" data-machine aria-hidden="true">
       <div class="post"></div><div class="post right"></div>
@@ -120,7 +120,7 @@ const files = Object.keys(FILES) as FileId[];
   .shelf em:empty { display: none; }
 
   .stage :global(.chat) { right: 0; top: calc(2 * var(--u)); width: calc(366 * var(--u)); height: calc(366 * var(--u)); }
-  .worker { position: absolute; left: calc(50% - 192 * var(--u)); bottom: calc(var(--belt) - 7 * var(--u)); width: calc(162 * var(--u)); height: calc(209 * var(--u)); }
+  .worker { position: absolute; left: calc(50% - 192 * var(--u)); bottom: calc(var(--belt) - 7 * var(--u)); width: calc(162 * var(--u)); height: calc(226.5 * var(--u)); }
 
   .press { position: absolute; left: calc(50% - 26 * var(--u)); bottom: 0; width: calc(232 * var(--u)); height: calc(414 * var(--u)); }
   .beam { position: absolute; inset: 0 calc(-8 * var(--u)) auto; height: calc(66 * var(--u)); display: flex; align-items: center; justify-content: center; gap: calc(10 * var(--u)); border: calc(5 * var(--u)) solid var(--ink); border-radius: calc(20 * var(--u)); background: #1f3fe0; color: var(--cream); font: 850 calc(27 * var(--u))/1 var(--display); letter-spacing: -0.02em; }
@@ -194,7 +194,7 @@ const files = Object.keys(FILES) as FileId[];
     .try svg { width: 22px; height: 22px; }
     .says { right: 0; bottom: calc(240 * var(--u)); text-align: center; }
     .stage :global(.chat) { top: auto; bottom: calc(var(--belt) + 7 * var(--u)); width: calc(222 * var(--u)); height: calc(226 * var(--u)); }
-    .worker { left: calc(16 * var(--u)); bottom: calc(184 * var(--u)); width: calc(74 * var(--u)); height: calc(95.4 * var(--u)); }
+    .worker { left: calc(16 * var(--u)); bottom: calc(184 * var(--u)); width: calc(74 * var(--u)); height: calc(103.5 * var(--u)); }
     .press { left: 0; width: calc(120 * var(--u)); height: calc(188 * var(--u)); }
     .beam { inset-inline: 0; height: calc(36 * var(--u)); border-width: calc(4 * var(--u)); border-radius: calc(12 * var(--u)); font-size: calc(17 * var(--u)); gap: calc(5 * var(--u)); }
     .beam img { width: calc(22 * var(--u)); height: calc(22 * var(--u)); border-radius: calc(6 * var(--u)); }
