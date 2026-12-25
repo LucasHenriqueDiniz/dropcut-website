@@ -21,7 +21,7 @@ export function readRelease(data: GithubRelease): Release | null {
 export const megabytes = (bytes: number) => Math.round(bytes / 1024 / 1024);
 
 /** Used when GitHub does not answer during the build. */
-const KNOWN: Release = { version: '0.2.1', url: INSTALLER, bytes: 58_000_000 };
+const KNOWN: Release = { version: '0.2.2', url: INSTALLER, bytes: 58_000_000 };
 
 let cached: Promise<Release> | undefined;
 export const latestRelease = () => (cached ??= fetch(LATEST, { headers: { 'user-agent': 'dropcut-website' }, signal: AbortSignal.timeout(10_000) })
