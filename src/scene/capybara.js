@@ -242,3 +242,32 @@ export function crab(g, x, y, s, t, card) {
   g.stroke();
   g.restore();
 }
+
+/** The face of an orange cat that has seen better. */
+export function cat(g, x, y, s) {
+  g.save();
+  g.translate(x, y);
+  g.scale(s, s);
+  for (const side of [-1, 1]) {
+    shape(g, '#f08a3c', () => { g.moveTo(side * 8, -28); g.lineTo(side * 34, -44); g.lineTo(side * 38, -6); });
+    shape(g, '#ffc9a8', () => { g.moveTo(side * 18, -27); g.lineTo(side * 31, -35); g.lineTo(side * 33, -14); });
+  }
+  shape(g, '#f08a3c', () => g.ellipse(0, 4, 40, 34, 0, 0, TAU));
+  shape(g, '#c9622a', () => { for (const k of [-11, -3, 5]) g.roundRect(k, -30, 6, k === -3 ? 17 : 12, 3); });
+  shape(g, '#ffe3cb', () => g.ellipse(0, 18, 21, 15, 0, 0, TAU));
+  for (const side of [-1, 1]) {
+    shape(g, '#fff', () => g.arc(side * 17, 0, 10, 0, TAU));
+    shape(g, C.ink, () => g.ellipse(side * 16, 2, 4, 7, 0, 0, TAU));
+    shape(g, '#f08a3c', () => g.rect(side * 17 - 11, -11, 22, 9));
+  }
+  shape(g, '#d8485a', () => { g.moveTo(-5, 10); g.lineTo(5, 10); g.lineTo(0, 16); });
+  g.strokeStyle = C.ink;
+  g.lineWidth = 2.6;
+  g.lineCap = 'round';
+  g.beginPath();
+  g.moveTo(0, 16); g.lineTo(0, 20);
+  g.moveTo(-9, 24); g.quadraticCurveTo(0, 17, 9, 24);
+  for (const side of [-1, 1]) for (const k of [14, 21]) { g.moveTo(side * 26, k); g.lineTo(side * 48, k + (k - 17)); }
+  g.stroke();
+  g.restore();
+}

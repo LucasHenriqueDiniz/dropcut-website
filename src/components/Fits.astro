@@ -12,11 +12,17 @@ const first = describe(lang, 20, LENGTHS[START]);
   <h2>{t.title} <output data-size-name>20 MB</output>?</h2>
   <div class="board">
     <div class="picture" style="--cut:50%">
-      <img src="/frames/original.webp" width="1280" height="720" loading="lazy" alt="" />
-      <img class="after" data-after src={`/frames/${first.level}.webp`} width="1280" height="720" loading="lazy" alt="" />
+      <img src="/fits/original.jpg" width="1280" height="720" loading="lazy" alt="" />
+      <video data-original muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+      <div class="after">
+        <img data-after src={`/fits/${first.level}.jpg`} width="1280" height="720" loading="lazy" alt="" />
+        <video data-result muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+        <video data-result muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+      </div>
       <span class="tag">{t.before}</span><span class="tag end">{t.after}</span>
       <input type="range" min="0" max="100" value="50" aria-label={t.split} data-split />
       <i aria-hidden="true"></i>
+      <button class="pause" type="button" data-pause={t.pause} data-play={t.play} aria-label={t.pause}></button>
     </div>
     <div class="controls">
       <fieldset>
@@ -38,12 +44,17 @@ const first = describe(lang, 20, LENGTHS[START]);
   h2 output { color: var(--fits-hi); white-space: nowrap; }
   .board { margin-top: clamp(26px, 3.6vw, 52px); display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
   .picture { position: relative; overflow: hidden; border-radius: 32px; aspect-ratio: 16 / 9; box-shadow: 0 0 0 8px rgb(255 255 255 / 0.14); touch-action: pan-y; }
-  .picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .picture .after { clip-path: inset(0 0 0 var(--cut)); }
+  .picture img, .picture video, .after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .picture video { opacity: 0; transition: opacity 0.25s; }
+  .picture video.ready { opacity: 1; }
+  .after { clip-path: inset(0 0 0 var(--cut)); }
   .picture input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
   .picture i { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 6px; margin-left: -3px; background: var(--cream); pointer-events: none; }
   .picture i::after { content: ''; position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1a3e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center / 30px no-repeat; box-shadow: 0 5px 0 rgb(42 26 62 / 0.4); }
   .picture input:focus-visible + i::after { outline: 4px solid var(--fits-hi); outline-offset: 3px; }
+  .pause { position: absolute; top: 14px; right: 14px; width: 48px; height: 48px; border: 0; border-radius: 15px; background: var(--ink); }
+  .pause::before { content: ''; position: absolute; inset: 15px 16px; border: solid var(--cream); border-width: 0 5px; }
+  .pause.off::before { inset: 14px 14px 14px 17px; border: 0; background: var(--cream); clip-path: polygon(0 0, 100% 50%, 0 100%); }
   .tag { position: absolute; bottom: 16px; left: 16px; padding: 6px 14px; border-radius: 12px; background: var(--ink); color: var(--cream); font-weight: 700; font-size: 0.98rem; pointer-events: none; }
   .tag.end { left: auto; right: 16px; }
   fieldset { margin: 0; padding: 0; border: 0; }
