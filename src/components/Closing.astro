@@ -1,0 +1,8 @@
+<div class="closing" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i style={`--i:${i}`}><b>19 MB</b></i>)}</div>
+<style>
+  .closing { position: relative; overflow: hidden; height: 148px; border-bottom: 8px solid var(--ink); background: linear-gradient(var(--faq-bg) 100px, var(--ink) 0 108px, #33234b 0); }
+  .closing i { position: absolute; left: -110px; bottom: 32px; width: 104px; height: 72px; padding: 11px 6px; border-radius: 13px; background: radial-gradient(circle, var(--cream) 0 2.6px, transparent 3px) 0 0 / 13px 11px repeat-x, radial-gradient(circle, var(--cream) 0 2.6px, transparent 3px) 0 100% / 13px 11px repeat-x, var(--ink); animation: pass 24s linear infinite; animation-delay: calc(var(--i) * -4s); }
+  .closing b { display: grid; place-items: center; height: 100%; border-radius: 6px; background: linear-gradient(transparent 66%, #17858c 0), linear-gradient(#e23f6b, #ff8a4a); color: var(--cream); font: 900 1.1rem/1 var(--display); font-stretch: 80%; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
+  @keyframes pass { to { transform: translateX(calc(100vw + 220px)); } }
+  @media (prefers-reduced-motion: reduce) { .closing i { left: calc(var(--i) * 17vw + 2vw); } }
+</style>

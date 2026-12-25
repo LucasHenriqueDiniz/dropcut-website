@@ -1,0 +1,82 @@
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/anybody/wdth.css';
+
+:root {
+  --ink: #2a1a3e;
+  --cream: #fff2d9;
+  --sunny: #ffc928;
+  --tomato: #f2432f;
+  --mint: #4fd1a5;
+  --pad: clamp(20px, 5vw, 84px);
+  --round: 28px;
+  color: var(--ink);
+  background: var(--ink);
+  font: 400 1.0625rem/1.55 'Figtree Variable', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* A toy factory in primary colours. */
+:root {
+  --display: 'Anybody Variable', 'Figtree Variable', sans-serif;
+  --title-weight: 850;
+  --title-track: -0.03em;
+  --menu-bg: #1f3fe0; --menu-fg: #fff2d9;
+  --extras-bg: #ff6b4a; --extras-fg: #2a1a3e;
+  --fits-bg: #2a1a3e; --fits-fg: #fff2d9; --fits-hi: #4fd1a5;
+  --get-bg: #ffc928; --get-fg: #2a1a3e;
+  --faq-bg: #fff2d9; --faq-fg: #2a1a3e;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, video, canvas, svg { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--sunny); outline-offset: 3px; box-shadow: 0 0 0 7px var(--ink); border-radius: 10px; }
+
+h1, h2 { font-family: var(--display); font-weight: var(--title-weight); letter-spacing: var(--title-track); line-height: 0.98; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); }
+h3 { font-size: 1.35rem; line-height: 1.2; font-weight: 750; }
+
+.skip { position: absolute; left: 12px; top: -80px; z-index: 20; padding: 12px 18px; border-radius: 14px; background: var(--sunny); color: var(--ink); font-weight: 700; }
+.skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.band { position: relative; padding: clamp(72px, 10vw, 140px) var(--pad); }
+.band > .edge { position: absolute; inset: auto 0 calc(100% - 1px); width: 100%; height: clamp(26px, 4.4vw, 64px); color: inherit; }
+
+.get {
+  display: inline-flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 28px 12px 22px;
+  border-radius: 22px; background: #c92a18; color: #fff; font-size: 1.32rem; line-height: 1.15; font-weight: 800; text-decoration: none;
+  box-shadow: 0 7px 0 #7c1409; transition: transform 0.14s, box-shadow 0.14s;
+}
+.get svg { flex: none; width: 30px; height: 30px; }
+.get small { display: block; margin-top: 4px; font-size: 0.95rem; font-weight: 600; }
+.get:hover { transform: translateY(-2px); box-shadow: 0 9px 0 #7c1409; }
+.get:hover svg { animation: nudge 0.7s ease-in-out infinite alternate; }
+.get:active { transform: translateY(6px); box-shadow: 0 1px 0 #7c1409; }
+@keyframes nudge { to { transform: translateY(4px); } }
+
+@media (max-width: 480px) {
+  .get { gap: 12px; padding-inline: 18px 14px; }
+  .get small { font-size: 0.89rem; }
+}
+
+/* Stops the scene of the first screen. Sits outside of it, over the next edge. */
+.scene { position: relative; }
+.motion { position: absolute; z-index: 2; left: calc(var(--pad) - 6px); bottom: 5px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cream); }
+.motion::before { content: ''; position: absolute; inset: 14px 15px; border: solid var(--ink); border-width: 0 5px; }
+.motion.off::before { inset: 13px 12px 13px 17px; border: 0; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+/* The real app inside a frame, so it reads as a window on any colour. */
+.window { overflow: hidden; border-radius: 16px; background: #07080f; box-shadow: 0 0 0 3px var(--ink), 0 24px 0 -8px rgb(0 0 0 / 0.22); }
+.window img, .window video { width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .motion { display: none; }
+}

@@ -1,51 +1,32 @@
-# DropCut Website
+# DropCut website
 
-Landing page for DropCut, a local Windows video compressor and trimmer.
+The page at [dropcut.pages.dev](https://dropcut.pages.dev). The app itself lives in [dropcut](https://github.com/LucasHenriqueDiniz/dropcut).
 
-<p align="center">
-  <img src="public/website.png" alt="DropCut website preview" width="100%" />
-</p>
-
-## Live Site
-
-https://dropcut.pages.dev
-
-## Product
-
-- App repository: https://github.com/LucasHenriqueDiniz/dropcut
-- Latest download: https://github.com/LucasHenriqueDiniz/dropcut/releases/latest
-- Windows installer: https://github.com/LucasHenriqueDiniz/dropcut/releases/latest/download/DropCut-setup.exe
-
-## Tech Stack
-
-- React
-- Vite
-- TypeScript
-- Tailwind CSS
-- Cloudflare Pages
-
-## Development
+Static [Astro](https://astro.build), in Portuguese (`/`) and English (`/en/`).
 
 ```bash
-pnpm install
-pnpm dev
+npm ci
+npm run dev
+npm test
+npm run build
 ```
 
-## Build
+## Where things are
+
+- `src/lib/copy.ts`: every text, in both languages.
+- `src/scene/`: the capybara film, drawn in code. It is the sample video inside the app and the scenery of the page, so no image belongs to anyone else. `worker.js` is the capybara at the press.
+- `src/lib/release.ts`: finds the newest installer. The build stores its address, version and size, and the browser asks GitHub again. A new release needs no change here.
+- `src/lib/planner.ts`: the size planner of the app, ported from `quality.rs`. `tests/planner.json` holds answers recorded from the app, and the test compares both.
+- `src/scripts/press.ts` and `chat.ts`: the first screen. `src/lib/chatter.ts` has the files of the folder and what the friends answer.
+- `public/app/` and `public/fits/`: recordings and files made by the real app on a Windows machine. The clips in `fits/` are five seconds of a game by the author of DropCut, saved with the bitrate of a longer video. The number in the name is how many seconds fit in 20 MB at that bitrate.
+
+## Publishing
+
+There is no automatic deploy. A preview goes to its own address:
 
 ```bash
-pnpm build
+npm run build
+npx wrangler pages deploy dist --project-name dropcut --branch <name>
 ```
 
-## Deploy
-
-The production site is deployed to Cloudflare Pages.
-
-```bash
-pnpm dlx wrangler pages deploy dist --project-name dropcut
-```
-
-## Notes
-
-The download button points to the installer of DropCut `0.1.3`. Change `DOWNLOAD_URL` in `src/App.tsx` at each release.
-If the release asset name changes, update `DOWNLOAD_URL` in `src/App.tsx`.
+Cloudflare asks search engines to stay out of previews. The live site is the same build deployed with `--branch main`.

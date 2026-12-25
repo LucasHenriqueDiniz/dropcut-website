@@ -1,0 +1,43 @@
+---
+import { copy, type Lang } from '../lib/copy';
+import Edge from './Edge.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].extras;
+// Drawn for this list: scissors, a dial, a speaker and a clock.
+const icons = [
+  'M6 6l14 12M6 18L20 6M4 6a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0M4 18a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0',
+  'M4 17a8.5 8.5 0 1 1 16 0M12 15l4-5',
+  'M4 9.5v5h4l5 4v-13l-5 4zM17 9.5l4 5M21 9.5l-4 5',
+  'M12 4a8 8 0 1 0 8 8M12 8v4.5l3 2M20 4v5h-5',
+];
+---
+<section class="band extras" id="extras">
+  <Edge color="--extras-bg" />
+  <div class="window">
+    <video data-extras src={`/app/app-${lang}.mp4`} poster={`/app/app-${lang}.jpg`} width="1280" height="860" muted loop playsinline preload="none" aria-label={t.app}></video>
+  </div>
+  <div class="text">
+    <h2>{t.title}</h2>
+    <p>{t.text}</p>
+    <ul>
+      {t.items.map(([title, text], i) => (
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]} /></svg><span><strong>{title}</strong>{text}</span></li>
+      ))}
+    </ul>
+    <p class="note">{t.note}</p>
+  </div>
+</section>
+<style>
+  .extras { background: var(--extras-bg); color: var(--extras-fg); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .window { box-shadow: 0 0 0 5px var(--ink), 0 22px 0 -4px rgb(42 26 62 / 0.3); border-radius: 18px; }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 3.2rem); }
+  .text > p { margin-top: 1rem; font-size: 1.12rem; }
+  ul { margin-top: 1.6rem; display: grid; gap: 16px; }
+  li { display: flex; gap: 14px; align-items: center; line-height: 1.35; }
+  li svg { flex: none; width: 48px; height: 48px; padding: 10px; border-radius: 16px; background: var(--ink); color: var(--sunny); }
+  li strong { display: block; font-size: 1.16rem; }
+  .text > .note { margin-top: 1.6rem; font-size: 0.98rem; }
+  @media (max-width: 900px) { .extras { grid-template-columns: 1fr; } .text { order: -1; } }
+</style>
+<script>import '../scripts/extras';</script>

@@ -1,0 +1,44 @@
+---
+import { copy, pathOf, type Lang } from '../lib/copy';
+import { REPO } from '../lib/release';
+import Closing from './Closing.astro';
+import Edge from './Edge.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const other = lang === 'pt' ? 'en' : 'pt';
+---
+<section class="band faq">
+  <Edge color="--faq-bg" />
+  <h2>{t.faq.title}</h2>
+  <div class="list">
+    {t.faq.items.map(([question, answer], i) => (
+      <details name="faq" open={i === 0}>
+        <summary>{question}<i aria-hidden="true"></i></summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<Closing />
+<footer>
+  <a href="https://lucashdo.com">{t.footer.by}</a>
+  <a href={`https://github.com/${REPO}`}>{t.footer.code}</a>
+  <a href={`https://github.com/${REPO}/issues`}>{t.footer.bug}</a>
+  <a href={pathOf(other)} lang={copy[other].html} hreflang={copy[other].html}>{t.other.label}</a>
+</footer>
+<style>
+  .faq { padding-bottom: 40px; background: var(--faq-bg); color: var(--faq-fg); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+  .list { display: grid; gap: 12px; }
+  details { border-radius: 24px; background: #ffdfa6; }
+  details[open] { background: var(--sunny); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 14px 22px; font-size: 1.2rem; font-weight: 750; line-height: 1.25; cursor: pointer; list-style: none; border-radius: 24px; }
+  summary::-webkit-details-marker { display: none; }
+  summary i { flex: none; width: 14px; height: 14px; margin-right: 4px; border: solid currentColor; border-width: 0 4px 4px 0; rotate: 45deg; transition: rotate 0.2s; }
+  details[open] summary i { rotate: 225deg; }
+  details p { padding: 0 22px 22px; max-width: 42em; font-size: 1.08rem; }
+  footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; padding: 18px var(--pad); background: var(--ink); color: var(--cream); }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  @media (max-width: 900px) { .faq { grid-template-columns: 1fr; } }
+</style>

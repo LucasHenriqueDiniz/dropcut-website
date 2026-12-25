@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#222"><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { drawClip } from '../src/scene/clip.js';
+const g = document.getElementById('c').getContext('2d');
+window.frame = (t) => { g.clearRect(0, 0, 1920, 1080); drawClip(g, 1920, 1080, t); };
+window.ready = true; frame(0);
+</script>

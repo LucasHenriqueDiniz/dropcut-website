@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DropCut</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body>
+    <main>
+      <img src="/icon.png" width="96" height="96" alt="DropCut" />
+      <h1>Essa página foi cortada.</h1>
+      <p><a class="go" href="/">Ir para o começo</a></p>
+      <p lang="en">This page was cut. <a href="/en/">Go to the start</a></p>
+    </main>
+  </body>
+</html>
+<style>
+  main { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 24px var(--pad); text-align: center; color: var(--cream); }
+  img { border-radius: 24px; }
+  h1 { font-size: clamp(2.2rem, 7vw, 4.4rem); }
+  .go { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 18px; background: var(--sunny); color: var(--ink); font-size: 1.15rem; font-weight: 800; text-decoration: none; }
+  p[lang] a { display: inline-block; padding: 12px 4px; }
+</style>
