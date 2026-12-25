@@ -43,19 +43,16 @@ for (const [name, url] of [['pt', '/'], ['en', '/en/']]) {
     page.on('pageerror', (error) => problems.push(String(error)));
     page.on('requestfailed', (request) => !/mp4/.test(request.url()) && problems.push(`failed ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`${response.status()} ${response.url()}`));
-    for (const t of name.endsWith('pt') ? [5.4, 8.2, 9.2, 2.6] : [2.6]) {
+    // The menu of Windows 11, the full menu, the press at work and the chat.
+    for (const t of name.endsWith('pt') ? [1.9, 6.2, 9.6, 3.7] : [3.7]) {
       await page.goto(`${base}${url}?t=${t}`);
       await page.waitForTimeout(700);
       await page.screenshot({ path: `${out}/${name}-${size}-hero-${t}.jpg`, type: 'jpeg', quality: 86 });
     }
     if (full) {
       await scrollThrough(page);
-      await page.evaluate(() => {
-        const step = document.querySelectorAll('[data-how] button')[1];
-        step.click();
-      });
-      await page.waitForTimeout(1300);
-      await page.evaluate(() => document.querySelector('[data-how] video').pause());
+      await page.waitForTimeout(600);
+      await page.evaluate(() => document.querySelector('[data-extras]').pause());
       await page.screenshot({ path: `${out}/${name}-${size}-page.jpg`, type: 'jpeg', quality: 84, fullPage: true });
     }
     const facts = await page.evaluate(() => {
@@ -68,7 +65,7 @@ for (const [name, url] of [['pt', '/'], ['en', '/en/']]) {
         return box.height && box.height < 43.5 && !node.closest('p') && !node.classList.contains('skip');
       }).map((node) => node.textContent.trim().slice(0, 30));
       const box = (selector) => { const b = document.querySelector(selector)?.getBoundingClientRect(); return b && [b.left, b.top, b.right, b.bottom].map(Math.round); };
-      return { scroll: document.documentElement.scrollWidth - innerWidth, wide, small, title: document.title, button: box('.words .get'), words: box('.words'), window: box('.hero .window'), hero: box('.hero') };
+      return { scroll: document.documentElement.scrollWidth - innerWidth, wide, small, title: document.title, button: box('.words .get'), title: box('.hero h1'), stage: box('.stage'), hero: box('.hero') };
     });
     report.push({ name, size, ...facts, problems });
     await context.close();
@@ -82,10 +79,10 @@ for (const [name, url] of [['pt', '/'], ['en', '/en/']]) {
   for (const [width, height] of windows) {
     const context = await browser.newContext({ viewport: { width, height } });
     const page = await context.newPage();
-    await page.goto(`${base}${url}?t=2.6`);
+    await page.goto(`${base}${url}?t=0`);
     await page.waitForTimeout(700);
     await page.screenshot({ path: `${out}/windows/${name}-${width}x${height}.jpg`, type: 'jpeg', quality: 82 });
-    const words = await page.evaluate(() => [...document.querySelectorAll('.top a, .hero h1, .hero .lead, .hero .fine, .hero .floor')].flatMap((node) => {
+    const words = await page.evaluate(() => [...document.querySelectorAll('.top a, .hero h1 span, .hero .lead, .hero .floor, .file span, .file b, .chat .line, .try')].flatMap((node) => {
       const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
       const rects = [];
       for (let text = walker.nextNode(); text; text = walker.nextNode()) {
@@ -96,10 +93,6 @@ for (const [name, url] of [['pt', '/'], ['en', '/en/']]) {
       const style = getComputedStyle(node);
       return { text: node.textContent.trim().slice(0, 24), color: style.color, large: parseFloat(style.fontSize) >= 24, boxes: rects.filter((b) => b.width > 1 && b.bottom < innerHeight).map((b) => [b.left, b.top, b.width, b.height]) };
     }));
-    const boxes = await page.evaluate(() => Object.fromEntries(['.top nav', '.awning', '.fine', '.tunnel'].map((selector) => {
-      const b = document.querySelector(selector)?.getBoundingClientRect();
-      return [selector, b && [b.left, b.top, b.right, b.bottom].map(Math.round)];
-    })));
     await page.addStyleTag({ content: '.top *, .hero * { color: transparent !important; -webkit-text-stroke-color: transparent !important; text-decoration-color: transparent !important; } .top img { visibility: hidden; }' });
     const picture = (await page.screenshot({ type: 'png' })).toString('base64');
     const worst = await page.evaluate(async ({ picture, words }) => {
@@ -121,19 +114,19 @@ for (const [name, url] of [['pt', '/'], ['en', '/en/']]) {
         return { text, large, contrast: Number((values[Math.floor(values.length * 0.02)] ?? 99).toFixed(2)) };
       }).filter(({ large, contrast }) => contrast < (large ? 3 : 4.5));
     }, { picture, words });
-    legible.push({ name, window: `${width}x${height}`, worst, boxes });
+    legible.push({ name, window: `${width}x${height}`, worst });
     await context.close();
   }
 }
 await writeFile(`${out}/legible.json`, JSON.stringify(legible, null, 1));
 
 // The picture that chats show next to a link to the site.
-const pose = '.hero { --h: 630px !important; } .hero .words { top: 112px !important; } .hero .lead { font-size: 26px !important; max-width: 16em !important; } .hero .floor { font-size: 0 !important; }';
+const pose = '.hero { --u: min((100vw - 2 * var(--pad)) / 1200, 0.94px) !important; } .hero .words { padding-top: 92px !important; } h1 { font-size: 58px !important; } .hero .lead { font-size: 24px !important; } .hero .floor { font-size: 0 !important; }';
 for (const [lang, url] of [['pt', '/'], ['en', '/en/']]) {
   const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto(`${base}${url}`);
-  await page.addStyleTag({ content: `.motion, .hero .fine, .hero .get, .top nav { display: none !important; } ${pose}` });
+  await page.addStyleTag({ content: `.motion, .hero .get, .hero .try, .top nav { display: none !important; } ${pose}` });
   await page.evaluate(() => dispatchEvent(new Event('resize')));
   await page.waitForTimeout(1500);
   await page.screenshot({ path: `${out}/share-${lang}.jpg`, type: 'jpeg', quality: 88 });
