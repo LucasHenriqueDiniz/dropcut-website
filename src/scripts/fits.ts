@@ -56,16 +56,18 @@ const now = () => (original.readyState > 1 ? original.currentTime : STILL);
 function follow() {
   request = requestAnimationFrame(follow);
   const both = [original, result];
-  if (both.some((video) => video.readyState < 2)) {
+  const busy = (video: HTMLVideoElement) => video.readyState < 2 || video.seeking;
+  if (both.some(busy)) {
     // The side that is ready waits for the other one.
-    for (const video of both) if (video.readyState > 1 && !video.paused) video.pause();
+    for (const video of both) if (!busy(video) && !video.paused) video.pause();
     return;
   }
-  if (original.ended || result.ended) { original.currentTime = 0; result.currentTime = 0; }
-  for (const video of both) if (video.paused) void video.play().catch(refused);
+  if (original.ended || result.ended) { for (const video of both) { video.pause(); video.currentTime = 0; } return; }
   const late = original.currentTime - result.currentTime;
-  if (Math.abs(late) > 0.4 && !result.seeking) result.currentTime = original.currentTime;
-  result.playbackRate = Math.abs(late) < 0.02 || Math.abs(late) > 0.4 ? 1 : 1 + Math.max(-0.3, Math.min(0.3, late * 3));
+  if (Math.abs(late) > 0.25) { result.currentTime = original.currentTime; return; }
+  const pace = Math.abs(late) < 0.02 ? 1 : late > 0 ? 1.15 : 0.85;
+  if (result.playbackRate !== pace) result.playbackRate = pace;
+  for (const video of both) if (video.paused) void video.play().catch(refused);
 }
 
 function stop() {
