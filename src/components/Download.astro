@@ -18,7 +18,8 @@ const t = copy[lang].download;
     <h3>{t.warnTitle}</h3>
     <p>{t.warnText}</p>
     <ol>{t.warnSteps.map((step, i) => <li><b aria-hidden="true">{i + 1}</b>{step}</li>)}</ol>
-    <p>{t.check} <a href={RELEASES}>{t.checkLink}</a>.</p>
+    <p data-sha-block hidden={!release.sha}>{t.check} <code data-sha>{release.sha}</code></p>
+    <p>{t.source} <a href={RELEASES}>{t.checkLink}</a>.</p>
   </div>
 </section>
 <style>
@@ -29,6 +30,7 @@ const t = copy[lang].download;
   .warning { padding: clamp(24px, 3.4vw, 44px); border-radius: 36px; background: var(--cream); color: var(--ink); scroll-margin-top: 40px; }
   .warning h3 { font: var(--title-weight) clamp(1.6rem, 2.5vw, 2.2rem)/1.05 var(--display); letter-spacing: -0.02em; }
   .warning p { margin-top: 0.9rem; }
+  .warning code { display: block; margin-top: 8px; padding: 10px 14px; border-radius: 14px; background: rgb(42 26 62 / 0.09); font-size: 0.95rem; line-height: 1.45; overflow-wrap: anywhere; user-select: all; }
   .warning ol { margin-top: 1.1rem; display: grid; gap: 10px; }
   .warning li { display: flex; gap: 14px; align-items: center; padding: 12px 18px 12px 12px; border-radius: 18px; background: #0067c0; color: #fff; font-weight: 700; font-size: 1.12rem; }
   .warning b { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: #fff; color: #0067c0; font: 800 1.25rem/1 var(--display); }
