@@ -22,7 +22,8 @@ import { motion, useInView } from "motion/react";
 import Aurora from "./components/Aurora";
 
 const GITHUB_URL = "https://github.com/LucasHenriqueDiniz/dropcut";
-const DOWNLOAD_URL = `${GITHUB_URL}/releases/latest/download/DropCut_0.1.1_x64-setup.exe`;
+// The tag is part of the address: "latest" plus a file name with the version breaks at the next release.
+const DOWNLOAD_URL = `${GITHUB_URL}/releases/download/v0.1.3/DropCut_0.1.3_x64-setup.exe`;
 const SUPPORT_URL = `${GITHUB_URL}/issues`;
 
 function Navbar() {
