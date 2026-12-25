@@ -6,7 +6,7 @@ const video = hero.querySelector('video')!;
 const tunnel = hero.querySelector<HTMLElement>('.tunnel')!;
 const button = hero.parentElement!.querySelector<HTMLButtonElement>('.motion')!;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const labels = ['412 MB', '19 MB'];
+const labels = ['409 MB', '19 MB'];
 
 let width = 0;
 let height = 0;

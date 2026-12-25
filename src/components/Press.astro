@@ -105,7 +105,7 @@ const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) 
     39%, 55% { transform: scale(1.14, 0.34); animation-timing-function: cubic-bezier(0.2, 1.8, 0.5, 1); }
     59%, 100% { transform: scale(0.36); }
   }
-  @keyframes count { 0%, 34.6% { --mb: 412; } 39%, 55% { --mb: 60; } 59%, 100% { --mb: 19; } }
+  @keyframes count { 0%, 34.6% { --mb: 409; } 39%, 55% { --mb: 60; } 59%, 100% { --mb: 19; } }
 
   @media (max-width: 820px) {
     .hero { --x: 43vw; --b: clamp(100px, 27vw, 170px); height: auto; padding-top: 78px; display: flex; flex-direction: column; }
@@ -129,6 +129,6 @@ const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) 
   @media (prefers-reduced-motion: reduce) { .film { transform: scale(0.36); --mb: 19; } }
 </style>
 <style is:global>
-  @property --mb { syntax: '<integer>'; inherits: true; initial-value: 412; }
+  @property --mb { syntax: '<integer>'; inherits: true; initial-value: 409; }
 </style>
 <script>import '../scripts/press';</script>

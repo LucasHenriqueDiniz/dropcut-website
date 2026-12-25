@@ -5,7 +5,7 @@ interface Props { lang: Lang; release: Release }
 const { lang, release } = Astro.props;
 const t = copy[lang].hero;
 ---
-<a class="get" href={release.url} data-download>
+<a class="get" href={release.url}>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 21h16" /></svg>
   <span>{t.button}<small>{t.version} <span data-version>{release.version}</span>, <span data-size>{megabytes(release.bytes)}</span> MB, {t.systems}</small></span>
 </a>
