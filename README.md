@@ -14,7 +14,7 @@ https://dropcut.pages.dev
 
 - App repository: https://github.com/LucasHenriqueDiniz/dropcut
 - Latest download: https://github.com/LucasHenriqueDiniz/dropcut/releases/latest
-- Windows installer: https://github.com/LucasHenriqueDiniz/dropcut/releases/download/v0.1.3/DropCut_0.1.3_x64-setup.exe
+- Windows installer: https://github.com/LucasHenriqueDiniz/dropcut/releases/latest/download/DropCut-setup.exe
 
 ## Tech Stack
 
