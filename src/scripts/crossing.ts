@@ -76,6 +76,8 @@ function update() {
 }
 
 const repaint = () => { measure(); paintBeach(1); paintActors(clock); };
+// Before the first frame: it can come sooner than the first size does.
+repaint();
 new ResizeObserver(repaint).observe(hero);
 void document.fonts.ready.then(repaint);
 
