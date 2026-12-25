@@ -28,9 +28,9 @@ function limb(g, color, width, from, to, bend) {
 /**
  * `pull` brings the lever down, `joy` throws the arms up, `fright` makes it jump
  * and lose its hat for a moment. All of them go from 0 to 1. `look` turns the
- * head: up is -1, down is 1.
+ * head: up is -1, down is 1. `bored` taps a foot and looks around.
  */
-export function drawWorker(g, { t, pull = 0, joy = 0, fright = 0, look = 0 }) {
+export function drawWorker(g, { t, pull = 0, joy = 0, fright = 0, look = 0, bored = 0 }) {
   const calm = 1 - Math.max(joy, fright);
   const breath = Math.sin(t * 2.4) * 2 * calm;
   const hop = Math.abs(Math.sin(t * 9)) * 26 * joy + Math.sin(fright * Math.PI) * 34;
@@ -38,7 +38,7 @@ export function drawWorker(g, { t, pull = 0, joy = 0, fright = 0, look = 0 }) {
 
   // The lever stands on its own post, in front of the machine.
   const pivot = [118, -96];
-  const angle = lerp(-1.92, -3.35, smooth(pull));
+  const angle = lerp(-1.2, -3.3, smooth(pull));
   const knob = [pivot[0] + Math.cos(angle) * 84, pivot[1] + Math.sin(angle) * 84];
   shape(g, C.ink, () => g.roundRect(100, -108, 36, 108, 8));
   shape(g, '#4d6bff', () => g.roundRect(106, -84, 24, 78, 4));
@@ -53,16 +53,20 @@ export function drawWorker(g, { t, pull = 0, joy = 0, fright = 0, look = 0 }) {
   const top = -168 + breath + pull * 8;
   const shoulder = [6 + lean, top + 34];
   const wave = Math.sin(t * 16) * 14 * joy;
-  const near = [lerp(knob[0], 58, joy), lerp(knob[1] + hop, -276 + wave, joy)];
+  const near = [lerp(knob[0], 84, joy), lerp(knob[1] + hop, -284 + wave, joy)];
   const far = [lerp(knob[0] - 4, -74, joy), lerp(knob[1] + hop + 10, -262 - wave, joy)];
   if (fright > 0.05) { near[0] = lerp(near[0], 62, fright); near[1] = lerp(near[1], -168, fright); far[0] = lerp(far[0], -10, fright); far[1] = lerp(far[1], -166, fright); }
 
-  limb(g, FUR.deep, 25, [-14 + lean, top + 36], far, [-10, 22]);
+  limb(g, FUR.deep, 25, [-14 + lean, top + 36], far, [-10, lerp(22, 0, joy)]);
 
   // Legs and boots. The boots stay down when nothing makes it jump.
   for (const side of [-30, 28]) {
     shape(g, FUR.deep, () => g.roundRect(side - 17, -52, 34, 42, 12));
-    shape(g, C.ink, () => g.roundRect(side - 20, -20, 48, 20, [12, 16, 5, 5]));
+    g.save();
+    g.translate(side - 16, 0);
+    if (side > 0) g.rotate(-Math.max(0, Math.sin(t * 8)) * 0.32 * bored * (Math.sin(t * 0.8) > -0.2 ? 1 : 0));
+    shape(g, C.ink, () => g.roundRect(-4, -20, 48, 20, [12, 16, 5, 5]));
+    g.restore();
   }
 
   const body = () => {
@@ -100,9 +104,16 @@ export function drawWorker(g, { t, pull = 0, joy = 0, fright = 0, look = 0 }) {
   g.restore();
   for (const x of [-11, 35]) shape(g, C.sunny, () => g.arc(x + lean, top + 66, 5.5, 0, TAU));
 
+  const nearArm = () => {
+    limb(g, '#a56a38', 27, shoulder, near, [lerp(-14, 24, joy), lerp(24, 0, joy)]);
+    shape(g, FUR.deep, () => g.arc(near[0], near[1], 14, 0, TAU));
+  };
+  // Thrown up, the arm goes behind the head: the smile is the point.
+  if (joy > 0.3) nearArm();
+
   g.save();
   g.translate(-4 + lean, top - 8);
-  g.rotate(-0.04 + look * 0.2 + pull * 0.1 - fright * 0.16 - joy * 0.12 + Math.sin(t * 2.1) * 0.014 * calm);
+  g.rotate(-0.04 - Math.max(0, Math.sin(t * 0.8 + 2.4)) * 0.16 * bored + look * 0.2 + pull * 0.1 - fright * 0.16 - joy * 0.12 + Math.sin(t * 2.1) * 0.014 * calm);
   g.scale(1.04, 1.04);
   shape(g, FUR.dark, () => g.arc(-31, -47, 15, 0, TAU));
   shape(g, FUR.deep, () => g.arc(-30, -46, 8, 0, TAU));
@@ -193,8 +204,7 @@ export function drawWorker(g, { t, pull = 0, joy = 0, fright = 0, look = 0 }) {
     }
   }
 
-  limb(g, '#a56a38', 27, shoulder, near, [joy ? 10 : -14, joy ? -4 : 24]);
-  shape(g, FUR.deep, () => g.arc(near[0], near[1], 14, 0, TAU));
+  if (joy <= 0.3) nearArm();
   g.restore();
   shape(g, C.tomato, () => g.arc(...knob, 13, 0, TAU));
   shape(g, '#ff8d7e', () => g.arc(knob[0] - 4, knob[1] - 4, 4, 0, TAU));

@@ -102,7 +102,7 @@ let friends = new Friends(lang);
 let answers: (Reply & { at: number })[] = [];
 let later: { at: number; run: () => void }[] = [];
 
-const mood = { pull: 0, joy: 0, fright: 0, look: 0 };
+const mood = { pull: 0, joy: 0, fright: 0, look: 0, bored: 0 };
 let cheer = 0;
 let scare = 0;
 
@@ -224,6 +224,7 @@ function step(dt: number) {
   mood.fright = toward(mood.fright, scare > 0 && !pressing ? 1 : 0, 9, dt);
   mood.pull = toward(mood.pull, pressing ? 1 : 0, 13, dt);
   mood.joy = toward(mood.joy, cheer > 0 && !pressing && scare <= 0 ? 1 : 0, 9, dt);
+  mood.bored = toward(mood.bored, jobs.length || cheer > 0 ? 0 : 1, 3, dt);
   mood.look = toward(mood.look, jobs.some(({ phase }) => phase === 'belt' || phase === 'press') ? 0.7 : 0, 5, dt);
 }
 

@@ -71,7 +71,7 @@ const pt = {
     no: 'Não cabe. Corte mais ou escolha um tamanho maior.',
     words: ['Igual ao original, para quem olha.', 'Muito bom na tela do celular.', 'Dá para ver tudo, com menos detalhe.', 'Só para mostrar o que aconteceu.'],
     pause: 'Pausar o vídeo', play: 'Tocar o vídeo',
-    note: 'O lado direito é o arquivo que o DropCut salvou, com as escolhas dele, a partir de um jogo gravado em 1080p. O original aparece em 720p para a página não pesar.',
+    note: 'O lado direito é o arquivo que o DropCut salvou, com as escolhas dele, a partir de um jogo gravado em 1080p. O original aparece reduzido para a página não pesar.',
   },
   extras: {
     title: 'Quer mexer antes de mandar?',
@@ -182,7 +182,7 @@ const en: typeof pt = {
     no: 'It does not fit. Trim more or pick a bigger size.',
     words: ['Looks the same as the original.', 'Very good on a phone screen.', 'You can see it all, with less detail.', 'Only good to show what happened.'],
     pause: 'Pause the video', play: 'Play the video',
-    note: 'The right side is the file DropCut saved, with its own choices, from a game recorded in 1080p. The original is shown in 720p to keep the page light.',
+    note: 'The right side is the file DropCut saved, with its own choices, from a game recorded in 1080p. The original is shown smaller to keep the page light.',
   },
   extras: {
     title: 'Want a change before you send it?',
