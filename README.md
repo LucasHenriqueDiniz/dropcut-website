@@ -14,7 +14,7 @@ https://dropcut.pages.dev
 
 - App repository: https://github.com/LucasHenriqueDiniz/dropcut
 - Latest download: https://github.com/LucasHenriqueDiniz/dropcut/releases/latest
-- Windows installer: https://github.com/LucasHenriqueDiniz/dropcut/releases/latest/download/DropCut_0.1.1_x64-setup.exe
+- Windows installer: https://github.com/LucasHenriqueDiniz/dropcut/releases/download/v0.1.3/DropCut_0.1.3_x64-setup.exe
 
 ## Tech Stack
 
@@ -47,5 +47,5 @@ pnpm dlx wrangler pages deploy dist --project-name dropcut
 
 ## Notes
 
-The download button currently points to the latest GitHub Release asset for DropCut `0.1.1`.
+The download button points to the installer of DropCut `0.1.3`. Change `DOWNLOAD_URL` in `src/App.tsx` at each release.
 If the release asset name changes, update `DOWNLOAD_URL` in `src/App.tsx`.
