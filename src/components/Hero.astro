@@ -93,7 +93,7 @@ const files = Object.keys(FILES) as FileId[];
   .words :global(.get) { flex: none; }
 
   .stage { position: relative; z-index: 2; width: calc(100% - 2 * var(--pad)); max-width: calc(1420 * var(--u)); height: calc(430 * var(--u)); margin: 18px auto 0; font-size: calc(17 * var(--u)); line-height: 1.3; font-weight: 600; -webkit-user-select: none; user-select: none; }
-  .pane { position: absolute; border: calc(5 * var(--u)) solid var(--ink); border-radius: calc(22 * var(--u)); background: var(--cream); box-shadow: 0 calc(11 * var(--u)) 0 rgb(42 26 62 / 0.2); }
+  .stage :global(.pane) { position: absolute; border: calc(5 * var(--u)) solid var(--ink); border-radius: calc(22 * var(--u)); background: var(--cream); box-shadow: 0 calc(11 * var(--u)) 0 rgb(42 26 62 / 0.2); }
   .tab { display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(46 * var(--u)); padding: 0 calc(16 * var(--u)); border-bottom: calc(4 * var(--u)) solid var(--ink); border-radius: calc(16 * var(--u)) calc(16 * var(--u)) 0 0; background: #ffdfa6; font-weight: 750; }
   .tab svg { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
 
@@ -181,7 +181,7 @@ const files = Object.keys(FILES) as FileId[];
     h1 span { font-stretch: 80%; white-space: normal; }
     .answer { margin-top: 0.14em; font-size: 1.16em; font-stretch: 66%; }
     .stage { order: 1; height: calc(552 * var(--u)); margin-top: 16px; font-size: calc(14.5 * var(--u)); }
-    .pane { border-width: calc(4 * var(--u)); border-radius: calc(17 * var(--u)); }
+    .stage :global(.pane) { border-width: calc(4 * var(--u)); border-radius: calc(17 * var(--u)); }
     .tab { height: max(44px, calc(40 * var(--u))); padding: 0 calc(12 * var(--u)); border-radius: calc(12 * var(--u)) calc(12 * var(--u)) 0 0; border-bottom-width: calc(3 * var(--u)); }
     .tab svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
     .folder { width: 100%; }
