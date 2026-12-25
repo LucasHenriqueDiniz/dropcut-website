@@ -4,6 +4,7 @@ const hero = document.querySelector<HTMLElement>('[data-crossing]')!;
 const [beach, actors] = hero.querySelectorAll('canvas');
 const video = hero.querySelector('video')!;
 const tunnel = hero.querySelector<HTMLElement>('.tunnel')!;
+const notice = hero.querySelector<HTMLElement>('.fine')!;
 const button = hero.parentElement!.querySelector<HTMLButtonElement>('.motion')!;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const labels = ['409 MB', '19 MB'];
@@ -21,6 +22,8 @@ function measure() {
   ground = strip.bottom - box.top - 4;
   gate = { left: strip.left - box.left, right: strip.right - box.left };
   actor = strip.height / 292;
+  // The cargo passes under the notice about Windows: on a low window it gets smaller.
+  if (width > 960) actor = Math.min(actor, Math.max(0.2, (ground - (notice.getBoundingClientRect().bottom - box.top) - 16) / 268));
   const density = Math.min(devicePixelRatio, 2);
   for (const canvas of [beach, actors]) {
     canvas.width = Math.round(width * density);
@@ -29,7 +32,7 @@ function measure() {
   }
 }
 
-const paintBeach = (t: number) => drawBeach(beach.getContext('2d')!, width, height, ground, t, width < 821);
+const paintBeach = (t: number) => drawBeach(beach.getContext('2d')!, width, height, ground, t, width < 961);
 
 function paintActors(t: number) {
   const g = actors.getContext('2d')!;

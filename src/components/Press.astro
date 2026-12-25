@@ -35,14 +35,14 @@ const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) 
     <div class="gate" aria-hidden="true"><canvas class="crew" width="260" height="320"></canvas><b>{t.slot}</b><i></i></div>
     <div class="belt" aria-hidden="true"></div>
   </div>
-  <p class="floor">{t.warning}&nbsp;<a href="#warning">{t.warningLink}</a></p>
+  <p class="floor"><span>{t.warning} <a href="#warning">{t.warningLink}</a></span></p>
 </section>
 <button class="motion" type="button" data-pause={t.pause} data-play={t.play} aria-label={t.pause}></button>
 </div>
 
 <style>
   .hero {
-    --h: clamp(610px, 100svh, 920px); --floor: 76px; --belt: 54px; --b: clamp(136px, 20vh, 184px); --x: 67vw;
+    --h: clamp(610px, 100svh, 920px); --floor: 76px; --belt: 54px; --b: clamp(136px, 20vh, 184px); --x: 67vw; --reach: 38vw;
     --time: 12s;
     position: relative; height: var(--h); overflow: hidden; background: var(--sunny);
   }
@@ -56,11 +56,11 @@ const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) 
   .wide { font-stretch: 150%; font-weight: 900; }
   .verb { font-stretch: 62%; }
   .thin { display: block; font-size: 1.16em; font-stretch: 50%; font-weight: 900; letter-spacing: 0; }
-  .lead { margin: 1rem 0 1.3rem; max-width: 26em; font-size: 1.18rem; font-weight: 550; line-height: 1.4; }
+  .lead { margin: 1rem 0 1.3rem; max-width: min(26em, calc(var(--x) - var(--reach) / 2 - var(--pad) - 44px)); font-size: 1.18rem; font-weight: 550; line-height: 1.4; }
 
   .machine { position: absolute; inset: 0 0 var(--floor); }
   .belt { position: absolute; z-index: 2; inset: auto -10px 0; height: var(--belt); border: solid var(--ink); border-width: 8px 0; background: repeating-linear-gradient(90deg, #4b3a63 0 8px, #33234b 8px 64px); animation: roll var(--time) linear infinite; }
-  .head { --w: min(38vw, calc((var(--h) - 352px) * 1.488)); position: absolute; z-index: 3; left: calc(var(--x) - var(--w) / 2); bottom: calc(var(--belt) + var(--b) + 14px); width: var(--w); animation: press var(--time) infinite; }
+  .head { --w: min(var(--reach), calc((var(--h) - 352px) * 1.488)); position: absolute; z-index: 3; left: calc(var(--x) - var(--w) / 2); bottom: calc(var(--belt) + var(--b) + 14px); width: var(--w); animation: press var(--time) infinite; }
   .head .window { border-radius: 18px 18px 6px 6px; box-shadow: 0 0 0 9px var(--tomato), 0 0 0 13px var(--ink); }
   .piston { position: absolute; left: 50%; bottom: calc(100% + 10px); width: 72px; height: 700px; margin-left: -36px; border: 5px solid var(--ink); background: linear-gradient(90deg, #ffe9b8 30%, #fff 30% 46%, #e8c98a 46%); }
   .plate { height: 20px; margin: 9px -22px 0; border: 5px solid var(--ink); border-radius: 0 0 12px 12px; background: repeating-linear-gradient(-55deg, var(--ink) 0 14px, var(--sunny) 14px 28px); }
@@ -76,9 +76,10 @@ const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) 
   .gate::before, .gate::after { content: ''; position: absolute; top: 70px; bottom: 0; width: 18px; background: #1f3fe0; border: solid var(--ink); border-width: 0 5px; }
   .gate::after { right: 0; }
   .gate i { position: absolute; }
+  .floor a { white-space: nowrap; }
   .crew { position: absolute; left: 1px; bottom: calc(100% - 8px); width: 130px; height: 160px; }
 
-  .floor { position: absolute; inset: auto 0 0; height: var(--floor); display: flex; flex-wrap: wrap; align-items: center; padding: 0 var(--pad) 0 calc(var(--pad) + 56px); background: #1f3fe0; color: var(--cream); font-weight: 550; }
+  .floor { position: absolute; inset: auto 0 0; height: var(--floor); display: flex; align-items: center; line-height: 1.35; padding: 0 var(--pad) 0 calc(var(--pad) + 56px); background: #1f3fe0; color: var(--cream); font-weight: 550; }
   .off *, .off *::before, .off *::after { animation-play-state: paused !important; }
 
   @keyframes ride {
@@ -107,6 +108,14 @@ const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) 
   }
   @keyframes count { 0%, 34.6% { --mb: 409; } 39%, 55% { --mb: 60; } 59%, 100% { --mb: 19; } }
 
+  @media (max-width: 1200px) {
+    .hero { --x: 65vw; --reach: 36vw; }
+  }
+  @media (max-width: 960px) {
+    .hero { --x: 66vw; --reach: 32vw; }
+    .words :global(.get) { gap: 12px; padding-inline: 18px 14px; }
+    .crew { left: 16px; width: 100px; height: 123px; }
+  }
   @media (max-width: 820px) {
     .hero { --x: 43vw; --b: clamp(100px, 27vw, 170px); height: auto; padding-top: 78px; display: flex; flex-direction: column; }
     .words { display: contents; }
@@ -120,7 +129,7 @@ const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) 
     .wall g + g { display: none; }
     .gate { right: 6px; width: 84px; }
     .gate b { font-size: 0.95rem; }
-    .crew { width: 84px; height: 103px; }
+    .crew { left: 1px; width: 84px; height: 103px; }
     .words :global(.get), .lead, .floor { position: relative; z-index: 4; }
     .words :global(.get) { order: 2; margin: 28px 20px 0; background: var(--sunny); color: var(--ink); box-shadow: 0 7px 0 #0b1c7a; justify-content: center; }
     .lead { order: 3; margin: 0; padding: 1.7rem 20px 0; color: var(--cream); max-width: none; }
