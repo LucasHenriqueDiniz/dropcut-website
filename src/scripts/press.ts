@@ -12,6 +12,8 @@ const rows = new Map([...hero.querySelectorAll<HTMLButtonElement>('[data-file]')
 const short = one('[data-short]');
 const full = one('[data-full]');
 const more = one<HTMLButtonElement>('[data-more]');
+const others = one<HTMLButtonElement>('[data-others]');
+const inner = one('[data-inner]');
 const sizeButton = (size: number) => one<HTMLButtonElement>(`[data-size-of="${size}"]`);
 const pointer = one('[data-pointer]');
 const ring = one('[data-ring]');
@@ -316,8 +318,15 @@ function pick(ids: Iterable<FileId>) {
   for (const [id, row] of rows) row.setAttribute('aria-pressed', String(picked.has(id)));
 }
 
+/** The menu inside "DropCut", with the other sizes. */
+function unfold(open: boolean) {
+  full.classList.toggle('unfolded', open);
+  others.setAttribute('aria-expanded', String(open));
+}
+
 function show(next: Open, at?: Point) {
   menu = next;
+  unfold(false);
   const video = [...picked].some(isVideo);
   full.classList.toggle('plain', !video);
   for (const [node, open] of [[short, next === 'short'], [full, next === 'full']] as const) {
@@ -532,12 +541,33 @@ more.addEventListener('click', () => {
   (full.classList.contains('plain') ? full : sizeButton(20)).focus({ preventScroll: true });
 });
 for (const item of full.querySelectorAll<HTMLButtonElement>('[data-size-of]')) item.addEventListener('click', () => { if (mode === 'visitor') choose(Number(item.dataset.sizeOf)); });
+// Like Windows: it opens under the mouse, and a tap or a key opens it too.
+for (const item of [others, sizeButton(20)]) item.addEventListener('pointerenter', (event) => {
+  if (event.pointerType !== 'mouse' || mode === 'auto') return;
+  unfold(item === others);
+  item.focus({ preventScroll: true });
+});
+others.addEventListener('click', () => {
+  if (mode === 'auto') return;
+  unfold(true);
+  inner.querySelector('button')!.focus({ preventScroll: true });
+  // On a phone it can end below the edge of the screen.
+  inner.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+});
+one('[data-editor]').addEventListener('click', () => {
+  if (mode === 'auto') return;
+  close();
+  document.querySelector('#extras')!.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+});
 one('[data-restart]').addEventListener('click', () => { clear(); mode = still ? 'visitor' : 'auto'; hero.classList.remove('mine'); if (still) picture(); else { resume(); update(); } });
 
 stage.addEventListener('keydown', (event) => {
   if (!menu || mode === 'auto') return;
   if (event.key === 'Escape' || event.key === 'Tab') { if (event.key === 'Escape') event.preventDefault(); return close(event.key === 'Escape'); }
-  const items = [...(menu === 'short' ? short : full).querySelectorAll<HTMLButtonElement>('button')].filter((item) => item.offsetParent);
+  const isInside = inner.contains(document.activeElement);
+  if (event.key === 'ArrowRight' && document.activeElement === others) { event.preventDefault(); return others.click(); }
+  if (event.key === 'ArrowLeft' && isInside) { event.preventDefault(); unfold(false); return others.focus({ preventScroll: true }); }
+  const items = [...(menu === 'short' ? short : isInside ? inner : full).querySelectorAll<HTMLButtonElement>('button')].filter((item) => item.offsetParent && (isInside || !inner.contains(item)));
   const move = { ArrowDown: 1, ArrowUp: -1 }[event.key];
   if (!move || !items.length) return;
   event.preventDefault();
