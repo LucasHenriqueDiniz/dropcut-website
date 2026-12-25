@@ -1,0 +1,43 @@
+---
+import { copy, type Lang, type Look } from '../lib/copy';
+import { megabytes, RELEASES, type Release } from '../lib/release';
+import Edge from './Edge.astro';
+import GetButton from './GetButton.astro';
+interface Props { lang: Lang; look: Look; release: Release }
+const { lang, look, release } = Astro.props;
+const t = copy[lang].download;
+const hero = copy[lang].hero;
+const [version, rest] = hero.meta('\u0000', 0).split('\u0000');
+const [middle, tail] = rest.split('0');
+---
+<section class="band download" id="download">
+  <Edge {look} color="--get-bg" />
+  <div class="left">
+    <h2>{t.title}</h2>
+    <ul>{t.facts.map((fact) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 5 5L20 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>{fact}</li>)}</ul>
+    <GetButton href={release.url} label={hero.button} />
+    <p class="fine">{version}<span data-version>{release.version}</span>{middle}<span data-size>{megabytes(release.bytes)}</span>{tail}.</p>
+  </div>
+  <div class="warning" id="warning">
+    <h3>{t.warnTitle}</h3>
+    <p>{t.warnText}</p>
+    <ol>{t.warnSteps.map((step, i) => <li><b aria-hidden="true">{i + 1}</b>{step}</li>)}</ol>
+    <p>{t.check} <a href={RELEASES}>{t.checkLink}</a>.</p>
+  </div>
+</section>
+<style>
+  .download { background: var(--get-bg); color: var(--get-fg); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  ul { margin: 1.7rem 0 2rem; display: grid; gap: 10px; font-size: 1.2rem; font-weight: 600; }
+  ul li { display: flex; gap: 12px; align-items: center; }
+  ul svg { flex: none; width: 26px; height: 26px; }
+  .left :global(.get) { font-size: 1.4rem; min-height: 72px; padding-inline: 28px 36px; }
+  [data-look='press'] .left :global(.get) { background: #c92a18; color: #fff; box-shadow: 0 7px 0 #7c1409; }
+  .fine { margin-top: 1.4rem; font-weight: 550; }
+  .warning { padding: clamp(24px, 3.4vw, 44px); border-radius: 36px; background: var(--cream); color: var(--ink); scroll-margin-top: 40px; }
+  .warning h3 { font: var(--title-weight) clamp(1.6rem, 2.5vw, 2.2rem)/1.05 var(--display); letter-spacing: -0.02em; }
+  .warning p { margin-top: 0.9rem; }
+  .warning ol { margin-top: 1.1rem; display: grid; gap: 10px; }
+  .warning li { display: flex; gap: 14px; align-items: center; padding: 12px 18px 12px 12px; border-radius: 18px; background: #0067c0; color: #fff; font-weight: 700; font-size: 1.12rem; }
+  .warning b { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: #fff; color: #0067c0; font: 800 1.25rem/1 var(--display); }
+  @media (max-width: 900px) { .download { grid-template-columns: 1fr; } }
+</style>

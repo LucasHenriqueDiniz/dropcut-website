@@ -1,0 +1,70 @@
+---
+import { copy, type Lang, type Look } from '../lib/copy';
+import { LENGTHS, SIZES, START, describe } from '../lib/fits';
+import Edge from './Edge.astro';
+interface Props { lang: Lang; look: Look }
+const { lang, look } = Astro.props;
+const t = copy[lang].fits;
+const first = describe(lang, 20, LENGTHS[START]);
+---
+<section class="band fits" id="fits" data-fits data-lang={lang}>
+  <Edge {look} color="--fits-bg" />
+  <h2>{t.title} <output data-size-name>20 MB</output>?</h2>
+  <div class="board">
+    <div class="picture" style="--cut:50%">
+      <img src="/frames/original.webp" width="1280" height="720" loading="lazy" alt="" />
+      <img class="after" data-after src={`/frames/${first.level}.webp`} width="1280" height="720" loading="lazy" alt="" />
+      <span class="tag">{t.before}</span><span class="tag end">{t.after}</span>
+      <input type="range" min="0" max="100" value="50" aria-label={t.split} data-split />
+      <i aria-hidden="true"></i>
+    </div>
+    <div class="controls">
+      <fieldset>
+        <legend>{t.size}</legend>
+        <div class="sizes">
+          {SIZES.map((size) => <label><input type="radio" name="size" value={size} checked={size === 20} /><span>{size} MB</span></label>)}
+        </div>
+      </fieldset>
+      <label class="length"><span>{t.length}</span><output data-length-name>{first.length}</output>
+        <input type="range" min="0" max={LENGTHS.length - 1} value={START} data-length aria-valuetext={first.length} />
+      </label>
+      <p class="verdict" aria-live="polite"><strong data-words>{first.words}</strong><span data-detail>{first.detail}</span></p>
+    </div>
+  </div>
+  <p class="note">{t.note}</p>
+</section>
+<style>
+  .fits { background: var(--fits-bg); color: var(--fits-fg); }
+  h2 output { color: var(--fits-hi); white-space: nowrap; }
+  .board { margin-top: clamp(26px, 3.6vw, 52px); display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .picture { position: relative; overflow: hidden; border-radius: 32px; aspect-ratio: 16 / 9; box-shadow: 0 0 0 8px rgb(255 255 255 / 0.14); touch-action: pan-y; }
+  .picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .picture .after { clip-path: inset(0 0 0 var(--cut)); }
+  .picture input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .picture i { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 6px; margin-left: -3px; background: var(--cream); pointer-events: none; }
+  .picture i::after { content: ''; position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1a3e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center / 30px no-repeat; box-shadow: 0 5px 0 rgb(42 26 62 / 0.4); }
+  .picture input:focus-visible + i::after { outline: 4px solid var(--fits-hi); outline-offset: 3px; }
+  .tag { position: absolute; bottom: 16px; left: 16px; padding: 6px 14px; border-radius: 12px; background: var(--ink); color: var(--cream); font-weight: 700; font-size: 0.98rem; pointer-events: none; }
+  .tag.end { left: auto; right: 16px; }
+  fieldset { margin: 0; padding: 0; border: 0; }
+  legend, .length > span { padding: 0; font-weight: 700; }
+  .sizes { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sizes input { position: absolute; opacity: 0; }
+  .sizes span { display: grid; place-items: center; min-height: 50px; padding: 0 18px; border-radius: 16px; background: rgb(255 255 255 / 0.14); font-weight: 750; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .sizes span:hover { background: rgb(255 255 255 / 0.24); }
+  .sizes input:checked + span { background: var(--fits-hi); color: var(--ink); }
+  .sizes input:focus-visible + span { outline: 3px solid var(--cream); outline-offset: 3px; }
+  .length { margin-top: 26px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .length output { font: 800 1.9rem/1 var(--display); color: var(--fits-hi); }
+  .length input { grid-column: 1 / -1; width: 100%; height: 48px; margin: 4px 0 0; appearance: none; background: none; cursor: pointer; }
+  .length input::-webkit-slider-runnable-track { height: 16px; border-radius: 9px; background: rgb(255 255 255 / 0.22); }
+  .length input::-moz-range-track { height: 16px; border-radius: 9px; background: rgb(255 255 255 / 0.22); }
+  .length input::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; margin-top: -12px; border: 0; border-radius: 14px; background: var(--fits-hi); box-shadow: 0 5px 0 rgb(0 0 0 / 0.35); }
+  .length input::-moz-range-thumb { width: 40px; height: 40px; border: 0; border-radius: 14px; background: var(--fits-hi); box-shadow: 0 5px 0 rgb(0 0 0 / 0.35); }
+  .verdict { margin-top: 22px; min-height: 8.2rem; }
+  .verdict strong { display: block; font: var(--title-weight) clamp(1.7rem, 2.5vw, 2.3rem)/1.08 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+  .verdict span { display: block; margin-top: 10px; font-size: 1.1rem; }
+  .note { margin-top: 24px; max-width: 62em; font-size: 0.98rem; opacity: 0.88; }
+  @media (max-width: 900px) { .board { grid-template-columns: 1fr; } .picture { border-radius: 24px; } .verdict { min-height: 7rem; } }
+</style>
+<script>import '../scripts/fits';</script>

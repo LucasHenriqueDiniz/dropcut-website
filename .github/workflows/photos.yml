@@ -1,21 +1,26 @@
-name: Art check
+name: Photos
 on:
   push:
     branches: [feat/redesign-preview]
 permissions:
   contents: read
 concurrency:
-  group: art-${{ github.ref }}
+  group: photos
   cancel-in-progress: true
 jobs:
-  stills:
+  photos:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci --no-audit --no-fund
-      - run: npx playwright install --only-shell chromium
-      - run: node scripts/render-clip.mjs stills out 3 12 29.9 30.95 31.5 32.6 34 34.6 35.4 50
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chrome
+      - run: node scripts/photos.mjs photos
       - uses: actions/upload-artifact@v4
-        with: { name: stills, path: out }
+        if: always()
+        with: { name: photos, path: photos }
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist }

@@ -1,0 +1,8 @@
+---
+interface Props { href: string; label: string }
+const { href, label } = Astro.props;
+---
+<a class="get" href={href} data-download>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 21h16" /></svg>
+  {label}
+</a>

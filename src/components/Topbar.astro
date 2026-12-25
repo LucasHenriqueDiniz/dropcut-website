@@ -1,0 +1,26 @@
+---
+import { copy, pathOf, type Lang, type Look } from '../lib/copy';
+interface Props { lang: Lang; look: Look }
+const { lang, look } = Astro.props;
+const t = copy[lang];
+const other = lang === 'pt' ? 'en' : 'pt';
+---
+<header class="top">
+  <a class="brand" href={pathOf(lang, look)}><img src="/favicon.png" width="40" height="40" alt="" />DropCut</a>
+  <nav>
+    <a class="wide" href="#how">{t.nav.how}</a>
+    <a class="wide" href="#fits">{t.nav.fits}</a>
+    <a class="lang" href={pathOf(other, look)} hreflang={copy[other].html} lang={copy[other].html} aria-label={t.other.label}>{t.other.short}</a>
+  </nav>
+</header>
+<style>
+  .top { position: absolute; inset: 0 0 auto; z-index: 6; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); color: var(--cream); }
+  [data-look='press'] .top { color: var(--ink); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 800 1.4rem/1 var(--display); letter-spacing: -0.02em; text-decoration: none; }
+  .brand img { border-radius: 11px; }
+  nav { display: flex; align-items: center; gap: 6px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 14px; font-weight: 700; text-decoration: none; }
+  nav a:hover { background: rgb(255 255 255 / 0.18); }
+  .lang { border: 2px solid currentColor; min-width: 52px; justify-content: center; }
+  @media (max-width: 760px) { .wide { display: none; } }
+</style>

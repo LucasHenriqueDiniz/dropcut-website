@@ -1,0 +1,139 @@
+---
+import { copy, type Lang } from '../lib/copy';
+import { megabytes, type Release } from '../lib/release';
+import GetButton from './GetButton.astro';
+interface Props { lang: Lang; release: Release }
+const { lang, release } = Astro.props;
+const t = copy[lang].hero;
+const [version, rest] = t.meta('\u0000', 0).split('\u0000');
+const [middle, tail] = rest.split('0');
+const [bigSize, bigUnit, ...bigVerb] = t.press.title[0].split(' ');
+const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) => `rotate(${(360 / teeth) * i}) translate(0 ${-r})`);
+---
+<section class="hero" data-press>
+  <svg class="wall" viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <g fill="#f5b30a">
+      <g transform="translate(1010 330)"><g class="gear">{gear(12, 250).map((at) => <rect x="-34" y="-26" width="68" height="70" rx="14" transform={at} />)}<path fill-rule="evenodd" d="M-250 0a250 250 0 1 0 500 0a250 250 0 1 0-500 0M-150 0a150 150 0 1 0 300 0a150 150 0 1 0-300 0" /></g></g>
+      <g transform="translate(646 560)"><g class="gear back">{gear(9, 138).map((at) => <rect x="-26" y="-22" width="52" height="56" rx="12" transform={at} />)}<path fill-rule="evenodd" d="M-138 0a138 138 0 1 0 276 0a138 138 0 1 0-276 0M-66 0a66 66 0 1 0 132 0a66 66 0 1 0-132 0" /></g></g>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1380-20V250q0 60-60 60h-60" stroke="#1f3fe0" stroke-width="54" /><path d="M1368-20V250q0 48-48 48h-60" stroke="#4d6bff" stroke-width="10" />
+      <path d="M1290 262v96" stroke="#2a1a3e" stroke-width="20" />
+    </g>
+  </svg>
+  <div class="words">
+    <h1><span class="wide">{bigSize} {bigUnit}</span> <span class="verb">{bigVerb.join(' ')}</span><br /><span class="thin">{t.press.title[1]}</span></h1>
+    <p>{t.press.text}</p>
+    <GetButton href={release.url} label={t.button} />
+  </div>
+  <div class="machine">
+    <div class="block" aria-hidden="true"><div class="film"><b></b></div></div>
+    <div class="head">
+      <div class="piston" aria-hidden="true"></div>
+      <div class="window"><video src={`/app/app-${lang}.mp4`} poster={`/app/app-${lang}.jpg`} width="1280" height="860" muted playsinline preload="auto" aria-label={t.app}></video></div>
+      <div class="plate" aria-hidden="true"></div>
+    </div>
+    <div class="gate" aria-hidden="true"><canvas class="crew" width="260" height="200"></canvas><b>{t.slot}</b><i></i></div>
+    <div class="belt" aria-hidden="true"></div>
+  </div>
+  <p class="floor"><span>{version}<span data-version>{release.version}</span>{middle}<span data-size>{megabytes(release.bytes)}</span>{tail}.</span> <span>{t.warning} <a href="#warning">{t.warningLink}</a>.</span></p>
+  <button class="motion" type="button" data-pause={t.pause} data-play={t.play} aria-label={t.pause}></button>
+</section>
+
+<style>
+  .hero {
+    --h: clamp(610px, 100svh, 920px); --floor: 76px; --belt: 54px; --b: clamp(136px, 20vh, 184px); --x: 72vw;
+    --time: 12s;
+    position: relative; height: var(--h); overflow: hidden; background: var(--sunny);
+  }
+  .wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gear { animation: turn 40s linear infinite; }
+  .gear.back { animation-duration: 26s; animation-direction: reverse; }
+  @keyframes turn { to { rotate: 360deg; } }
+
+  .words { position: absolute; z-index: 1; left: var(--pad); top: clamp(80px, 13vh, 130px); width: 53vw; }
+  h1 { font-size: min(5.9vw, 13vh); line-height: 0.96; white-space: nowrap; letter-spacing: -0.02em; }
+  .wide { font-stretch: 150%; font-weight: 900; }
+  .verb { font-stretch: 62%; }
+  .thin { font-stretch: 50%; font-weight: 900; letter-spacing: 0; }
+  .words p { margin: 1rem 0 1.2rem; max-width: 29em; font-size: 1.15rem; font-weight: 550; line-height: 1.42; }
+  .words :global(.get) { background: var(--tomato); color: #fff; font-size: 1.25rem; background: #c92a18; box-shadow: 0 7px 0 #7c1409; }
+
+  .machine { position: absolute; inset: 0 0 var(--floor); }
+  .belt { position: absolute; z-index: 2; inset: auto -10px 0; height: var(--belt); border: solid var(--ink); border-width: 8px 0; background: repeating-linear-gradient(90deg, #4b3a63 0 8px, #33234b 8px 64px); animation: roll var(--time) linear infinite; }
+  .head { --w: min(38vw, calc((var(--h) - 352px) * 1.488)); position: absolute; z-index: 3; left: calc(var(--x) - var(--w) / 2); bottom: calc(var(--belt) + var(--b) + 14px); width: var(--w); animation: press var(--time) infinite; }
+  .head .window { border-radius: 18px 18px 6px 6px; box-shadow: 0 0 0 9px var(--tomato), 0 0 0 13px var(--ink); }
+  .piston { position: absolute; left: 50%; bottom: calc(100% + 10px); width: 84px; height: 700px; margin-left: -42px; border: 5px solid var(--ink); background: linear-gradient(90deg, #ffe9b8 30%, #fff 30% 46%, #e8c98a 46%); }
+  .plate { height: 20px; margin: 9px -22px 0; border: 5px solid var(--ink); border-radius: 0 0 12px 12px; background: repeating-linear-gradient(-55deg, var(--ink) 0 14px, var(--sunny) 14px 28px); }
+
+  .block { --bw: calc(var(--b) * 1.45); position: absolute; z-index: 2; left: calc(var(--x) - var(--bw) / 2); bottom: var(--belt); width: var(--bw); height: var(--b); animation: ride var(--time) infinite; }
+  .film { width: 100%; height: 100%; padding: calc(var(--b) * 0.15) 9px; display: grid; border-radius: 20px; transform-origin: 50% 100%; animation: squash var(--time) infinite, count var(--time) infinite;
+    background: radial-gradient(circle at 50%, var(--cream) 0 5px, transparent 5.5px) 0 0 / 24px calc(var(--b) * 0.15) repeat-x, radial-gradient(circle at 50%, var(--cream) 0 5px, transparent 5.5px) 0 100% / 24px calc(var(--b) * 0.15) repeat-x, var(--ink); }
+  .film b { display: grid; place-items: center; border-radius: 8px; background: linear-gradient(transparent 68%, #17858c 68%), radial-gradient(circle at 76% 62%, var(--cream) 0 24%, transparent 24.5%), linear-gradient(#e23f6b, #ff8a4a); font: 900 calc(var(--b) * 0.3)/1 var(--display); font-stretch: 100%; color: var(--cream); -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; }
+  .film b::after { counter-reset: mb var(--mb); content: counter(mb) ' MB'; }
+
+  .gate { position: absolute; z-index: 2; right: 2.2vw; bottom: calc(var(--belt) - 2px); width: 132px; height: calc(var(--b) * 0.36 + 86px); color: var(--cream); }
+  .gate b { position: absolute; inset: 0 0 auto; height: 74px; display: grid; place-items: center; text-align: center; border: 5px solid var(--ink); border-radius: 18px; background: #1f3fe0; font: 800 1.12rem/1.05 var(--display); font-stretch: 78%; }
+  .gate::before, .gate::after { content: ''; position: absolute; top: 70px; bottom: 0; width: 18px; background: #1f3fe0; border: solid var(--ink); border-width: 0 5px; }
+  .gate::after { right: 0; }
+  .gate i { position: absolute; }
+  .crew { position: absolute; left: 1px; bottom: calc(100% - 8px); width: 130px; height: 100px; }
+
+  .floor { position: absolute; inset: auto 0 0; height: var(--floor); display: flex; flex-wrap: wrap; align-content: center; gap: 0 1.2em; padding: 0 var(--pad); background: #1f3fe0; color: var(--cream); font-weight: 550; }
+  .motion { position: absolute; z-index: 5; right: 14px; bottom: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ink); }
+  .motion::before { content: ''; position: absolute; inset: 14px 15px; border: solid var(--cream); border-width: 0 5px; }
+  .off .motion::before { inset: 13px 12px 13px 17px; border: 0; background: var(--cream); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .off *, .off *::before, .off *::after { animation-play-state: paused !important; }
+
+  @keyframes ride {
+    0% { transform: translateX(calc(-1 * var(--x) - 220px)); animation-timing-function: linear; }
+    30% { transform: none; }
+    63% { transform: none; animation-timing-function: linear; }
+    84%, 100% { transform: translateX(calc(100vw - var(--x) + 200px)); }
+  }
+  @keyframes roll {
+    0% { background-position-x: 0; animation-timing-function: linear; }
+    30% { background-position-x: calc(var(--x) + 220px); }
+    63% { background-position-x: calc(var(--x) + 220px); animation-timing-function: linear; }
+    84%, 100% { background-position-x: calc(100vw + 420px); }
+  }
+  @keyframes press {
+    0%, 34% { transform: none; animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); }
+    39% { transform: translateY(calc(var(--b) * 0.66 + 14px)); }
+    41%, 45%, 49%, 53% { transform: translateY(calc(var(--b) * 0.66 + 11px)); }
+    43%, 47%, 51%, 55% { transform: translateY(calc(var(--b) * 0.66 + 14px)); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    60%, 100% { transform: none; }
+  }
+  @keyframes squash {
+    0%, 34.6% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 1, 0.7); }
+    39%, 55% { transform: scale(1.14, 0.34); animation-timing-function: cubic-bezier(0.2, 1.8, 0.5, 1); }
+    59%, 100% { transform: scale(0.36); }
+  }
+  @keyframes count { 0%, 34.6% { --mb: 412; } 39%, 55% { --mb: 60; } 59%, 100% { --mb: 19; } }
+
+  @media (max-width: 820px) {
+    .hero { --x: 50vw; --b: 104px; --floor: auto; height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+    .words { position: relative; inset: auto; width: auto; padding: 84px 20px 0; }
+    h1 { font-size: 14.2vw; line-height: 0.92; }
+    .verb { display: block; font-stretch: 100%; }
+    .words p { font-size: 1.06rem; margin: 0.8rem 0 1rem; }
+    .machine { position: relative; inset: auto; flex: 1; min-height: 418px; margin-top: 26px; }
+    .head { --w: min(62vw, 330px); }
+    .piston { width: 54px; margin-left: -27px; height: 240px; }
+    .wall { opacity: 0.8; }
+    .gate { right: -12px; width: 92px; height: 112px; }
+    .gate b { font-size: 0.92rem; height: 62px; }
+    .gate::before, .gate::after { top: 58px; }
+    .crew { width: 92px; height: 71px; }
+    .floor { position: relative; height: auto; padding: 14px 70px 14px 20px; font-size: 0.95rem; }
+  }
+  @media (max-height: 700px) and (min-width: 821px) { .words p { margin: 0.7rem 0 0.9rem; font-size: 1.08rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    .motion { display: none; }
+    .film { transform: scale(0.36); --mb: 19; }
+  }
+</style>
+<style is:global>
+  @property --mb { syntax: '<integer>'; inherits: true; initial-value: 412; }
+</style>
+<script>import '../scripts/press';</script>

@@ -48,16 +48,23 @@ function rounded(g, x, y, w, h, r) {
   g.roundRect(x, y, w, h, r);
 }
 
-function sky(g, W, t) {
-  const grad = g.createLinearGradient(0, 0, 0, HORIZON);
-  grad.addColorStop(0, C.skyTop);
-  grad.addColorStop(0.55, C.skyMid);
-  grad.addColorStop(1, C.skyLow);
+/** How the evening looks: the film uses the default, the page has its own. */
+const EVENING = {
+  sky: [[0, C.skyTop], [0.55, C.skyMid], [1, C.skyLow]],
+  slope: 0,
+  sun: [0.6, 470],
+  cloud: C.cloud,
+  clouds: 1,
+};
+
+function sky(g, W, t, mood) {
+  const grad = g.createLinearGradient(0, 0, W * mood.slope, HORIZON);
+  for (const [stop, color] of mood.sky) grad.addColorStop(stop, color);
   g.fillStyle = grad;
   g.fillRect(0, 0, W, HORIZON + 2);
 
-  const sx = W * 0.6;
-  const sy = 470;
+  const sx = W * mood.sun[0];
+  const sy = mood.sun[1];
   for (const [radius, alpha] of [[430, 0.1], [310, 0.14], [215, 0.2]]) {
     g.globalAlpha = alpha + 0.02 * Math.sin(t * 0.7 + radius);
     fill(g, C.sun, () => g.arc(sx, sy, radius, 0, TAU));
@@ -66,19 +73,19 @@ function sky(g, W, t) {
   fill(g, C.sun, () => g.arc(sx, sy, 140, 0, TAU));
 }
 
-function cloud(g, x, y, s) {
-  fill(g, C.cloud, () => {
+function cloud(g, x, y, s, color) {
+  fill(g, color, () => {
     rounded(g, x, y, 260 * s, 44 * s, 22 * s);
     rounded(g, x + 50 * s, y - 34 * s, 130 * s, 60 * s, 30 * s);
     rounded(g, x + 130 * s, y + 24 * s, 190 * s, 36 * s, 18 * s);
   });
 }
 
-function clouds(g, W, x) {
+function clouds(g, W, x, mood) {
   const span = 2400;
   for (const [cx, cy, s, depth] of [[120, 130, 1.1, 0.03], [900, 220, 0.8, 0.02], [1500, 90, 1.25, 0.03], [2050, 260, 0.7, 0.02]]) {
     const px = mod(cx - x * depth, span) - 380;
-    if (px < W + 40) cloud(g, px, cy, s);
+    if (px < W + 40) cloud(g, px, cy, s, mood.cloud);
   }
 }
 
@@ -290,9 +297,10 @@ function promenade(g, W, x) {
   }
 }
 
-export function drawWorld(g, W, x, t) {
-  sky(g, W, t);
-  clouds(g, W, x + t * 160);
+export function drawWorld(g, W, x, t, look = {}) {
+  const mood = { ...EVENING, ...look };
+  sky(g, W, t, mood);
+  clouds(g, W, x + t * 160 * mood.clouds, mood);
   hills(g, W, x, t);
   sea(g, W, x, t);
   beach(g, W, x, t);

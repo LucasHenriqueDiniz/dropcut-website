@@ -1,0 +1,7 @@
+---
+import Page from '../../layouts/Page.astro';
+import Hero from '../../components/Crossing.astro';
+import { latestRelease } from '../../lib/release';
+const release = await latestRelease();
+---
+<Page lang="en" look="beach"><Hero lang="en" {release} /></Page>
