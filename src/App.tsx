@@ -26,6 +26,31 @@ const GITHUB_URL = "https://github.com/LucasHenriqueDiniz/dropcut";
 const DOWNLOAD_URL = `${GITHUB_URL}/releases/latest/download/DropCut-setup.exe`;
 const WINDOWS_WARNING =
   "Windows will show a warning, because the installer is not signed yet. Choose “More info”, then “Run anyway”.";
+
+/** The SHA-256 GitHub gives for the newest installer, or nothing while it has not answered. */
+function InstallerSha() {
+  const [sha, setSha] = useState("");
+
+  useEffect(() => {
+    fetch("https://api.github.com/repos/LucasHenriqueDiniz/dropcut/releases/latest")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((release) => {
+        const installer = release?.assets?.find(
+          (asset: { name: string }) => asset.name === "DropCut-setup.exe",
+        );
+        setSha(/^sha256:([0-9a-f]{64})$/.exec(installer?.digest ?? "")?.[1] ?? "");
+      })
+      .catch(() => {});
+  }, []);
+
+  if (!sha) return null;
+  return (
+    <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
+      To check the file, its SHA-256 is{" "}
+      <code className="block break-all select-all">{sha}</code>
+    </p>
+  );
+}
 const SUPPORT_URL = `${GITHUB_URL}/issues`;
 
 function Navbar() {
@@ -682,6 +707,7 @@ function FinalCTA() {
           <p className="mt-6 text-sm text-muted-foreground">
             {WINDOWS_WARNING}
           </p>
+          <InstallerSha />
         </AnimatedSection>
       </div>
     </section>
