@@ -219,7 +219,7 @@ const sizes = [10, 20, 50, 500];
     .menu.full { width: calc(326 * var(--u)); }
     .refused > span { gap: calc(6 * var(--u)); }
     .refused svg { width: calc(12 * var(--u)); }
-    .menu button { min-height: calc(44 * var(--u)); }
+    .menu button { min-height: max(44px, 44 * var(--u)); }
     .words :global(.get), .lead, .floor { position: relative; z-index: 3; }
     .stage::after { content: ''; position: absolute; z-index: -1; top: 100%; left: 50%; width: 100vw; height: 2000px; margin-left: -50vw; background: #1f3fe0; }
     .words :global(.get) { order: 2; margin: 28px 20px 0; background: var(--sunny); color: var(--ink); box-shadow: 0 7px 0 #0b1c7a; justify-content: center; }
