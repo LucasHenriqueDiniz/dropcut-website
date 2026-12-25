@@ -177,12 +177,14 @@ function moveJobs(dt: number) {
     } else if (job.phase === 'belt') {
       job.t += d;
       const limit = ahead ? Math.min(goal, ahead.x - pitch()) : goal;
-      const next = Math.max(job.x, Math.min(job.x + 760 * d, toward(job.x, limit, 8, d)));
+      // The press can also be behind: turning a phone moves it.
+      const next = Math.min(job.x + 760 * d, toward(job.x, limit, 8, d));
       moved = Math.max(moved, next - job.x);
       job.x = next;
       if (i === 0 && !press && Math.abs(goal - job.x) < 1.5) { job.phase = 'press'; job.t = 0; job.x = goal; press = { t: 0, job }; }
     } else if (job.phase === 'press') {
       job.t += d;
+      job.x = goal;
       if (job.t >= (job.fits ? CHECK * 0.7 : 1.62)) { job.phase = 'leave'; job.t = 0; job.start = job.x; }
     }
   });
@@ -515,6 +517,8 @@ for (const [id, row] of rows) {
     lastPicked = id;
     nudge();
   });
+  // Firefox clicks when Space goes up, whatever happened when it went down.
+  row.addEventListener('keyup', (event) => { if (event.key === ' ') event.preventDefault(); });
   row.addEventListener('keydown', (event) => {
     if (event.key === ' ') { event.preventDefault(); takeOver(); toggle(id); }
     const move = { ArrowDown: 1, ArrowUp: -1 }[event.key];

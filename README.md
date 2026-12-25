@@ -14,10 +14,11 @@ npm run build
 ## Where things are
 
 - `src/lib/copy.ts`: every text, in both languages.
-- `src/scene/`: the capybara film, drawn in code. It is the sample video inside the app and the scenery of the page, so no image belongs to anyone else.
+- `src/scene/`: the capybara film, drawn in code. It is the sample video inside the app and the scenery of the page, so no image belongs to anyone else. `worker.js` is the capybara at the press.
 - `src/lib/release.ts`: finds the newest installer. The build stores its address, version and size, and the browser asks GitHub again. A new release needs no change here.
 - `src/lib/planner.ts`: the size planner of the app, ported from `quality.rs`. `tests/planner.json` holds answers recorded from the app, and the test compares both.
-- `public/app/` and `public/frames/`: recordings and files made by the real app on a Windows machine.
+- `src/scripts/press.ts` and `chat.ts`: the first screen. `src/lib/chatter.ts` has the files of the folder and what the friends answer.
+- `public/app/` and `public/fits/`: recordings and files made by the real app on a Windows machine. The clips in `fits/` are five seconds of a game by the author of DropCut, saved with the bitrate of a longer video. The number in the name is how many seconds fit in 20 MB at that bitrate.
 
 ## Publishing
 

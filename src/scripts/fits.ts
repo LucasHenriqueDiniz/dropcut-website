@@ -27,11 +27,12 @@ const refused = (error: DOMException) => { if (error.name === 'NotAllowedError')
 function load(video: HTMLVideoElement, source: string, at: () => number, ready = () => {}) {
   const arrived = () => {
     video.onseeked = () => { video.onseeked = null; video.classList.add('ready'); ready(); };
+    if (!playing) video.pause();
     video.currentTime = at();
   };
+  video.onloadeddata = arrived;
   if (video.getAttribute('src') === source) { if (video.readyState > 1) arrived(); return; }
   video.classList.remove('ready');
-  video.onloadeddata = arrived;
   video.preload = 'auto';
   video.src = source;
   // An iPhone only downloads what is playing.
@@ -74,10 +75,13 @@ function stop() {
 
 function run() {
   cancelAnimationFrame(request);
-  const active = playing && near && !document.hidden;
   pause.classList.toggle('off', !playing);
   pause.setAttribute('aria-label', (playing ? pause.dataset.pause : pause.dataset.play)!);
-  if (!active) { for (const video of [original, ...results]) video.pause(); return; }
+  const seen = near && !document.hidden;
+  if (!seen || !playing) for (const video of [original, result]) video.pause();
+  // Paused, the moment stays and only the file changes. Without a first play there are only pictures.
+  if (seen && !playing && original.src) change();
+  if (!seen || !playing) return;
   // Phones get the small copy of the original: their picture is that small.
   const copy = `/fits/original-${picture.offsetWidth * Math.min(2, devicePixelRatio) > 900 ? 720 : 480}.mp4`;
   if (!original.src) load(original, copy, () => STILL);

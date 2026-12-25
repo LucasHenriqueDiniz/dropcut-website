@@ -100,7 +100,7 @@ const pt = {
     items: [
       ['Meu vídeo vai para a internet?', 'Não. O corte e a compressão acontecem no seu PC. Uma vez por dia o programa pergunta ao GitHub se saiu versão nova, sem mandar nada seu, e dá para desligar isso.'],
       ['Por que 20 MB?', 'É o limite do Discord para quem não paga. Com Nitro Basic são 50 MB, e com Nitro, 1 GB. O DropCut tem botões de 10, 20, 50 e 500 MB e aceita outro número.'],
-      ['O arquivo fica mesmo abaixo do limite?', 'Fica um pouco menor que o tamanho escolhido, de propósito. Se o corte for longo demais para caber, ele avisa antes de começar.'],
+      ['O arquivo fica mesmo abaixo do limite?', 'Fica um pouco menor que o tamanho escolhido, de propósito. Se o vídeo for longo demais para caber, ele avisa.'],
       ['Precisa de placa de vídeo?', 'Não. Se o PC tiver uma NVIDIA compatível, a exportação usa a placa e termina antes.'],
       ['O antivírus bloqueou. E agora?', 'Não desligue o antivírus. Programa sem assinatura às vezes é confundido com vírus. Veja se o SHA-256 do arquivo é o que está nesta página e conte no GitHub qual foi o aviso.'],
       ['É grátis mesmo?', 'É. Não tem versão paga, conta nem marca d’água. O código é aberto, com licença MIT.'],
@@ -211,7 +211,7 @@ const en: typeof pt = {
     items: [
       ['Does my video go online?', 'No. Trimming and compressing happen on your PC. Once a day the app asks GitHub whether there is a new version, sends nothing about you, and you can turn that off.'],
       ['Why 20 MB?', 'It is the Discord limit for people who do not pay. Nitro Basic goes up to 50 MB and Nitro up to 1 GB. DropCut has buttons for 10, 20, 50 and 500 MB and takes any other number.'],
-      ['Does the file really stay under the limit?', 'It comes out a little smaller than the size you picked, on purpose. If the cut is too long to fit, the app tells you before it starts.'],
+      ['Does the file really stay under the limit?', 'It comes out a little smaller than the size you picked, on purpose. If the video is too long to fit, the app tells you.'],
       ['Do I need a graphics card?', 'No. If the PC has a supported NVIDIA card, the export uses it and finishes sooner.'],
       ['My antivirus blocked it. What now?', 'Leave your antivirus on. Apps without a signature are sometimes taken for a virus. Check that the SHA-256 of the file is the one on this page, and tell us on GitHub what the warning said.'],
       ['Is it really free?', 'Yes. There is no paid version, no account and no watermark. The code is open, under the MIT license.'],
