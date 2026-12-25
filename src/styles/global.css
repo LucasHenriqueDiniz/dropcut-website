@@ -76,6 +76,11 @@ h3 { font-size: 1.35rem; line-height: 1.2; font-weight: 750; }
 .get:active { transform: translateY(6px); box-shadow: 0 1px 0 #b87800; }
 @keyframes nudge { to { transform: translateY(4px); } }
 
+@media (max-width: 480px) {
+  .get { gap: 12px; padding-inline: 18px 14px; }
+  .get small { font-size: 0.89rem; }
+}
+
 /* Stops the scene of the first screen. Sits outside of it, over the next edge. */
 .scene { position: relative; }
 .motion { position: absolute; z-index: 2; left: calc(var(--pad) - 6px); bottom: 5px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cream); }

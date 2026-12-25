@@ -28,7 +28,7 @@ const other = lang === 'pt' ? 'en' : 'pt';
   <a href={pathOf(other, look)} lang={copy[other].html} hreflang={copy[other].html}>{t.other.label}</a>
 </footer>
 <style>
-  .faq { background: var(--faq-bg); color: var(--faq-fg); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .faq { padding-bottom: 40px; background: var(--faq-bg); color: var(--faq-fg); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
   h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
   .list { display: grid; gap: 12px; }
   details { border-radius: 24px; background: #ffdfa6; }

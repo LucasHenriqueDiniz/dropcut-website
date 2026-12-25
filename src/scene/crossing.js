@@ -14,9 +14,10 @@ const DUSK = {
   cloud: '#b8386a',
   clouds: 0.4,
   clear: 0.5,
+  cableCar: false,
 };
 /** On a phone the words come first and the horizon is right under them. */
-const DUSK_PHONE = { ...DUSK, slope: 0.2, sun: [0.74, 400], clear: 0.72 };
+const DUSK_PHONE = { ...DUSK, slope: 0.2, sun: [0.5, 520], halo: 0.55, clear: 0.86 };
 
 export const phaseOf = (t) => (t < IN ? 'in' : t < OUT ? 'work' : t < SENT ? 'out' : 'sent');
 
@@ -117,6 +118,8 @@ function leave(g, x, y, k, t, small, hop) {
 
 /** Capybara and cargo at `t`. `tunnel` is the strip of the page that hides them. */
 export function drawCrossing(g, width, ground, tunnel, k, t, labels) {
+  g.save();
+  g.beginPath(); g.rect(0, 0, width, ground + 40 * k); g.clip();
   const middle = (tunnel.left + tunnel.right) / 2;
   if (t < OUT - 0.2) {
     const u = clamp(t / IN);
@@ -134,6 +137,7 @@ export function drawCrossing(g, width, ground, tunnel, k, t, labels) {
     confetti(g, 0, 0, t - OUT - 0.55, 5);
     g.restore();
   }
+  g.restore();
 }
 
 /** For people who asked for less motion: before and after in the same picture. */

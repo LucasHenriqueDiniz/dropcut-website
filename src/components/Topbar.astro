@@ -16,6 +16,7 @@ const other = lang === 'pt' ? 'en' : 'pt';
 <style>
   .top { position: absolute; inset: 0 0 auto; z-index: 6; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); color: var(--cream); }
   :global([data-look='press']) .top { color: var(--ink); }
+  :global([data-look='press']) .lang { background: var(--sunny); }
   .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 800 1.4rem/1 var(--display); letter-spacing: -0.02em; text-decoration: none; }
   .brand img { border-radius: 11px; }
   nav { display: flex; align-items: center; gap: 6px; }

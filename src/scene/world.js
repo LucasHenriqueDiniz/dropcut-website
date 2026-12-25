@@ -57,6 +57,8 @@ const EVENING = {
   clouds: 1,
   // Palms, umbrellas and clouds only stand to the right of this, from 0 to 1.
   clear: -Infinity,
+  halo: 1,
+  cableCar: true,
 };
 
 function sky(g, W, t, mood) {
@@ -69,7 +71,7 @@ function sky(g, W, t, mood) {
   const sy = mood.sun[1];
   for (const [radius, alpha] of [[430, 0.1], [310, 0.14], [215, 0.2]]) {
     g.globalAlpha = alpha + 0.02 * Math.sin(t * 0.7 + radius);
-    fill(g, C.sun, () => g.arc(sx, sy, radius, 0, TAU));
+    fill(g, C.sun, () => g.arc(sx, sy, radius * mood.halo, 0, TAU));
   }
   g.globalAlpha = 1;
   fill(g, C.sun, () => g.arc(sx, sy, 140, 0, TAU));
@@ -98,7 +100,7 @@ function dome(g, x, w, h) {
   g.bezierCurveTo(x + w * 0.72, HORIZON - h, x + w * 0.8, HORIZON - h * 0.45, x + w, HORIZON + 4);
 }
 
-function hills(g, W, x, t) {
+function hills(g, W, x, t, mood) {
   const far = 2300;
   const fx = mod(x * 0.045, far);
   for (let k = -1; k <= Math.ceil(W / far) + 1; k++) {
@@ -111,6 +113,7 @@ function hills(g, W, x, t) {
       dome(g, o + 1500, 360, 210);
       dome(g, o + 1760, 460, 110);
     });
+    if (!mood.cableCar) continue;
     // Cable car between the two tops.
     const ax = o + 318; const ay = HORIZON - 298;
     const bx = o + 1665; const by = HORIZON - 208;
@@ -150,7 +153,7 @@ function hills(g, W, x, t) {
   }
 }
 
-function sea(g, W, x, t) {
+function sea(g, W, x, t, mood) {
   g.fillStyle = C.sea;
   g.fillRect(0, HORIZON, W, 110);
   g.fillStyle = C.seaDeep;
@@ -175,7 +178,7 @@ function sea(g, W, x, t) {
     g.fill();
   }
   // Little sailing boat.
-  const bx = mod(700 - x * 0.12, W + 500) - 200;
+  const bx = Math.max(mod(700 - x * 0.12, W + 500) - 200, W * mood.clear + 90);
   const by = HORIZON + 30 + 3 * Math.sin(t * 1.6);
   fill(g, C.pave, () => { g.moveTo(bx, by - 84); g.lineTo(bx + 46, by - 12); g.lineTo(bx, by - 12); });
   fill(g, C.tomato, () => { g.moveTo(bx - 6, by - 66); g.lineTo(bx - 36, by - 12); g.lineTo(bx - 6, by - 12); });
@@ -304,8 +307,8 @@ export function drawWorld(g, W, x, t, look = {}) {
   const mood = { ...EVENING, ...look };
   sky(g, W, t, mood);
   clouds(g, W, x + t * 160 * mood.clouds, mood);
-  hills(g, W, x, t);
-  sea(g, W, x, t);
+  hills(g, W, x, t, mood);
+  sea(g, W, x, t, mood);
   beach(g, W, x, t, mood);
   promenade(g, W, x);
 }
