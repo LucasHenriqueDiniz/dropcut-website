@@ -1,8 +1,6 @@
 export type Lang = 'pt' | 'en';
 export type Look = 'beach' | 'press';
 
-export const SMARTSCREEN = '#aviso';
-
 const pt = {
   html: 'pt-BR',
   title: 'DropCut: corte e comprima vídeo no Windows, grátis',
@@ -14,10 +12,10 @@ const pt = {
     beach: { title: ['Corta a parte boa.', 'Cabe em 20 MB.'], text: 'DropCut é um programa grátis para Windows. Você escolhe o trecho e o tamanho, e ele entrega um vídeo que o Discord aceita.' },
     press: { title: ['412 MB entram.', '19 MB saem.'], text: 'DropCut corta e comprime o seu vídeo no próprio PC. Grátis, para Windows, no tamanho que o Discord aceita.' },
     button: 'Baixar para Windows',
-    meta: (version: string, size: number) => `Versão ${version}, ${size} MB, Windows 10 e 11`,
+    version: 'Versão', systems: 'Windows 10 e 11',
     warning: 'O Windows vai avisar “editor desconhecido”.',
     warningLink: 'Veja por quê',
-    sent: 'Enviado',
+    sent: '19 MB, enviado',
     pause: 'Pausar a animação',
     play: 'Continuar a animação',
     slot: 'Limite: 20 MB',
@@ -44,7 +42,7 @@ const pt = {
     length: 'Duração do corte',
     size: 'Tamanho do arquivo',
     before: 'Original',
-    after: 'Depois do DropCut',
+    after: 'DropCut',
     split: 'Comparar o original com o resultado',
     seconds: 's', minutes: 'min',
     result: (height: number, fps: number) => `${height}p, ${fps} quadros por segundo`,
@@ -63,7 +61,7 @@ const pt = {
     checkLink: 'Ver no GitHub',
   },
   faq: {
-    title: 'Perguntas que chegam antes do download',
+    title: 'Antes de baixar',
     items: [
       ['Meu vídeo vai para a internet?', 'Não. O corte e a compressão acontecem no seu PC. O programa só consulta o GitHub para saber se saiu versão nova.'],
       ['Por que 20 MB?', 'É o limite do Discord para quem não paga. Com Nitro Basic são 50 MB, e com Nitro, 1 GB. O DropCut tem botões de 10, 20, 50 e 500 MB e aceita outro número.'],
@@ -86,10 +84,10 @@ const en: typeof pt = {
     beach: { title: ['Keep the good part.', 'Fit it in 20 MB.'], text: 'DropCut is a free Windows app. Pick the part and the size, and it gives you a video Discord accepts.' },
     press: { title: ['412 MB go in.', '19 MB come out.'], text: 'DropCut trims and compresses your video on your own PC. Free, for Windows, in the size Discord accepts.' },
     button: 'Download for Windows',
-    meta: (version, size) => `Version ${version}, ${size} MB, Windows 10 and 11`,
+    version: 'Version', systems: 'Windows 10 and 11',
     warning: 'Windows will say “unknown publisher”.',
     warningLink: 'See why',
-    sent: 'Sent',
+    sent: '19 MB, sent',
     pause: 'Pause the animation',
     play: 'Resume the animation',
     slot: 'Limit: 20 MB',
@@ -116,7 +114,7 @@ const en: typeof pt = {
     length: 'Length of the cut',
     size: 'File size',
     before: 'Original',
-    after: 'After DropCut',
+    after: 'DropCut',
     split: 'Compare the original with the result',
     seconds: 's', minutes: 'min',
     result: (height, fps) => `${height}p, ${fps} frames per second`,

@@ -1,6 +1,7 @@
 ---
 import { copy, pathOf, type Lang, type Look } from '../lib/copy';
 import { REPO } from '../lib/release';
+import Closing from './Closing.astro';
 import Edge from './Edge.astro';
 interface Props { lang: Lang; look: Look }
 const { lang, look } = Astro.props;
@@ -19,6 +20,7 @@ const other = lang === 'pt' ? 'en' : 'pt';
     ))}
   </div>
 </section>
+<Closing {look} />
 <footer>
   <a href="https://lucashdo.com">{t.footer.by}</a>
   <a href={`https://github.com/${REPO}`}>{t.footer.code}</a>

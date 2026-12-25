@@ -4,7 +4,7 @@ const hero = document.querySelector<HTMLElement>('[data-crossing]')!;
 const [beach, actors] = hero.querySelectorAll('canvas');
 const video = hero.querySelector('video')!;
 const tunnel = hero.querySelector<HTMLElement>('.tunnel')!;
-const button = hero.querySelector<HTMLButtonElement>('.motion')!;
+const button = hero.parentElement!.querySelector<HTMLButtonElement>('.motion')!;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const labels = ['412 MB', '19 MB'];
 

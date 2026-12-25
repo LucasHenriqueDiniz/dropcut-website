@@ -13,7 +13,7 @@ const chapters = [
 ];
 ---
 <section class="band how" id="how" data-how>
-  <Edge {look} color="--how-bg" />
+  {look === 'beach' && <Edge {look} color="--how-bg" />}
   <h2>{t.title}</h2>
   <div class="stage">
     <div class="window">

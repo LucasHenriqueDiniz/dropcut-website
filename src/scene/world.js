@@ -55,6 +55,8 @@ const EVENING = {
   sun: [0.6, 470],
   cloud: C.cloud,
   clouds: 1,
+  // Palms, umbrellas and clouds only stand to the right of this, from 0 to 1.
+  clear: -Infinity,
 };
 
 function sky(g, W, t, mood) {
@@ -85,7 +87,7 @@ function clouds(g, W, x, mood) {
   const span = 2400;
   for (const [cx, cy, s, depth] of [[120, 130, 1.1, 0.03], [900, 220, 0.8, 0.02], [1500, 90, 1.25, 0.03], [2050, 260, 0.7, 0.02]]) {
     const px = mod(cx - x * depth, span) - 380;
-    if (px < W + 40) cloud(g, px, cy, s, mood.cloud);
+    if (px < W + 40 && px >= W * mood.clear) cloud(g, px, cy, s, mood.cloud);
   }
 }
 
@@ -250,7 +252,8 @@ function palm(g, x, y, s, t, seed) {
   for (const [dx, dy] of [[-13, 12], [9, 17], [-2, 25]]) fill(g, C.ink, () => g.arc(tx + dx * s, ty + dy * s, 11 * s, 0, TAU));
 }
 
-function beach(g, W, x, t) {
+function beach(g, W, x, t, mood) {
+  const from = W * mood.clear;
   g.fillStyle = C.sand;
   g.fillRect(0, HORIZON + 118, W, 90);
   fill(g, C.sandDark, () => {
@@ -264,9 +267,9 @@ function beach(g, W, x, t) {
   const o = -mod(x * 0.45, span);
   for (let k = 0; k <= Math.ceil(W / span) + 1; k++) {
     const b = o + k * span;
-    umbrella(g, b + 250, 712, 0.92, C.tomato, C.pave);
-    umbrella(g, b + 760, 720, 1.05, C.sunny, C.tomato);
-    umbrella(g, b + 1240, 708, 0.86, C.violet, C.pave);
+    if (b + 250 - 100 >= from) umbrella(g, b + 250, 712, 0.92, C.tomato, C.pave);
+    if (b + 760 - 100 >= from) umbrella(g, b + 760, 720, 1.05, C.sunny, C.tomato);
+    if (b + 1240 - 100 >= from) umbrella(g, b + 1240, 708, 0.86, C.violet, C.pave);
     fill(g, C.mint, () => rounded(g, b + 312, 696, 84, 13, 6));
     fill(g, C.pave, () => rounded(g, b + 850, 704, 92, 13, 6));
   }
@@ -274,8 +277,8 @@ function beach(g, W, x, t) {
   const palms = 1150;
   const p = -mod(x * 0.72, palms);
   for (let k = 0; k <= Math.ceil(W / palms) + 1; k++) {
-    palm(g, p + k * palms + 60, 762, 1.22, t, k * 1.7);
-    palm(g, p + k * palms + 690, 756, 0.98, t, k * 2.9 + 1);
+    if (p + k * palms + 60 - 200 >= from) palm(g, p + k * palms + 60, 762, 1.22, t, k * 1.7);
+    if (p + k * palms + 690 - 200 >= from) palm(g, p + k * palms + 690, 756, 0.98, t, k * 2.9 + 1);
   }
 }
 
@@ -303,6 +306,6 @@ export function drawWorld(g, W, x, t, look = {}) {
   clouds(g, W, x + t * 160 * mood.clouds, mood);
   hills(g, W, x, t);
   sea(g, W, x, t);
-  beach(g, W, x, t);
+  beach(g, W, x, t, mood);
   promenade(g, W, x);
 }

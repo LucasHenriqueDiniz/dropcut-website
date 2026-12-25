@@ -13,7 +13,10 @@ const DUSK = {
   sun: [0.79, 430],
   cloud: '#b8386a',
   clouds: 0.4,
+  clear: 0.5,
 };
+/** On a phone the words come first and the horizon is right under them. */
+const DUSK_PHONE = { ...DUSK, slope: 0.2, sun: [0.74, 400], clear: 0.72 };
 
 export const phaseOf = (t) => (t < IN ? 'in' : t < OUT ? 'work' : t < SENT ? 'out' : 'sent');
 
@@ -22,7 +25,7 @@ export function drawBeach(g, width, height, ground, t, portrait) {
   const s = ground / (GROUND + 14);
   g.save();
   g.scale(s, s);
-  drawWorld(g, width / s, portrait ? 1330 : 1500, t, portrait ? { ...DUSK, slope: 0.12, sun: [0.7, 440] } : DUSK);
+  drawWorld(g, width / s, portrait ? 1330 : 1500, t, portrait ? DUSK_PHONE : DUSK);
   const bottom = 900 * s;
   g.restore();
   if (bottom < height) {
@@ -100,9 +103,9 @@ function leave(g, x, y, k, t, small, hop) {
   g.beginPath(); g.ellipse(x, y + 14 * k, 124 * k * (1 - hop * 0.4), 10 * k, 0, 0, Math.PI * 2); g.fill();
   const top = y - hop * 74 * k;
   g.save();
-  g.translate(x - 34 * k, top - 184 * k);
+  g.translate(x - 44 * k, top - 182 * k);
   g.scale(k, k);
-  film(g, 118, 82, small, t);
+  film(g, 158, 108, small, t);
   g.restore();
   drawCapybara(g, { x, y: top, scale: k * 1.08, t, joy: 1, rot: -0.12 * hop, withBird: false, wheels: 1 });
   g.save();
@@ -121,8 +124,8 @@ export function drawCrossing(g, width, ground, tunnel, k, t, labels) {
     const tug = u + Math.sin(u * Math.PI * 6) * 0.018;
     haul(g, lerp(-150 * k, middle + 480 * k, tug), ground, k, t, labels[0], 1);
   } else {
-    const u = clamp((t - OUT + 0.2) / 3.4);
-    const x = lerp(middle, width + 420 * k, u * u * 0.45 + u * 0.55);
+    const u = clamp((t - OUT + 0.2) / 3.9);
+    const x = lerp(middle, width + 420 * k, u * u * 0.4 + u * 0.6);
     const jump = clamp((x - tunnel.right - 90 * k) / (330 * k));
     leave(g, x, ground, k, t, labels[1], Math.sin(jump * Math.PI));
     g.save();
@@ -138,3 +141,6 @@ export function drawCrossingStill(g, width, ground, tunnel, k, labels) {
   haul(g, Math.max(tunnel.left - 30 * k, 200 * k), ground, k, 0.35, labels[0], 0);
   leave(g, Math.min(tunnel.right + 170 * k, width - 100 * k), ground, k, 0.4, labels[1], 0);
 }
+
+/** The small video on its way, for the end of the page. */
+export const drawPasser = (g, x, y, k, t, label) => leave(g, x, y, k, t, label, Math.max(0, Math.sin(t * 1.3)) ** 6 * 0.7);

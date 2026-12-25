@@ -2,7 +2,7 @@ import { crab } from '../scene/capybara.js';
 
 const hero = document.querySelector<HTMLElement>('[data-press]')!;
 const video = hero.querySelector('video')!;
-const button = hero.querySelector<HTMLButtonElement>('.motion')!;
+const button = hero.parentElement!.querySelector<HTMLButtonElement>('.motion')!;
 const block = hero.querySelector<HTMLElement>('.block')!;
 const crew = hero.querySelector('canvas')!.getContext('2d')!;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,10 +17,10 @@ function paint(now: number) {
   const moment = typeof loop === 'number' ? (loop / 1000) % 12 : 0;
   // It jumps when the small file goes through the gate.
   const jump = moment > 8 && moment < 9.8 ? Math.abs(Math.sin((moment - 8) * 3.5 * Math.PI)) * 34 : 0;
-  crew.clearRect(0, 0, 260, 200);
+  crew.clearRect(0, 0, 260, 320);
   crew.save();
   crew.scale(1.5, 1.5);
-  crab(crew, 86, 118 - jump, 0.72, t, moment > 8 && moment < 10.6 ? '10' : '');
+  crab(crew, 86, 198 - jump, 0.72, t, moment > 8 && moment < 10.6 ? '10' : '');
   crew.restore();
 }
 
@@ -32,6 +32,7 @@ function tick(now: number) {
 function update() {
   const run = visible && !paused && !document.hidden;
   hero.classList.toggle('off', !run);
+  button.classList.toggle('off', paused);
   cancelAnimationFrame(request);
   if (run) {
     request = requestAnimationFrame(tick);

@@ -62,15 +62,25 @@ h3 { font-size: 1.35rem; line-height: 1.2; font-weight: 750; }
 .band > .edge { position: absolute; inset: auto 0 calc(100% - 1px); width: 100%; height: clamp(26px, 4.4vw, 64px); color: inherit; }
 
 .get {
-  display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 14px 28px 14px 22px;
-  border-radius: 20px; background: var(--sunny); color: var(--ink); font-size: 1.2rem; font-weight: 800; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 28px 12px 22px;
+  border-radius: 22px; background: var(--sunny); color: var(--ink); font-size: 1.32rem; line-height: 1.15; font-weight: 800; text-decoration: none;
   box-shadow: 0 7px 0 #b87800; transition: transform 0.14s, box-shadow 0.14s;
 }
-.get svg { width: 26px; height: 26px; }
+.get svg { flex: none; width: 30px; height: 30px; }
+.get small { display: block; margin-top: 4px; font-size: 0.95rem; font-weight: 600; }
+[data-look='press'] .get { background: #c92a18; color: #fff; box-shadow: 0 7px 0 #7c1409; }
+[data-look='press'] .get:hover { box-shadow: 0 9px 0 #7c1409; }
+[data-look='press'] .get:active { box-shadow: 0 1px 0 #7c1409; }
 .get:hover { transform: translateY(-2px); box-shadow: 0 9px 0 #b87800; }
 .get:hover svg { animation: nudge 0.7s ease-in-out infinite alternate; }
 .get:active { transform: translateY(6px); box-shadow: 0 1px 0 #b87800; }
 @keyframes nudge { to { transform: translateY(4px); } }
+
+/* Stops the scene of the first screen. Sits outside of it, over the next edge. */
+.scene { position: relative; }
+.motion { position: absolute; z-index: 2; left: calc(var(--pad) - 6px); bottom: 5px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cream); }
+.motion::before { content: ''; position: absolute; inset: 14px 15px; border: solid var(--ink); border-width: 0 5px; }
+.motion.off::before { inset: 13px 12px 13px 17px; border: 0; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
 /* The real app inside a frame, so it reads as a window on any colour. */
 .window { overflow: hidden; border-radius: 16px; background: #07080f; box-shadow: 0 0 0 3px var(--ink), 0 24px 0 -8px rgb(0 0 0 / 0.22); }
@@ -79,4 +89,5 @@ h3 { font-size: 1.35rem; line-height: 1.2; font-weight: 750; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .motion { display: none; }
 }
