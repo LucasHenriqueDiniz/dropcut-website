@@ -24,7 +24,7 @@ const pt = {
     chat: {
       channel: 'clipes', you: 'você', kitty: 'mingau', bird: 'bentivi', today: 'hoje às',
       asks: 'cadê o vídeo?',
-      refused: 'Arquivo grande demais', refusedText: 'Esse tem 409 MB. O limite é 20 MB.',
+      refused: 'Arquivo grande demais', refusedText: 'São 409\u00a0MB. O limite é 20\u00a0MB.',
       typing: '{name} está digitando…', typingBoth: 'Os dois estão digitando…',
       composer: 'Conversar em #clipes', restart: 'Recomeçar a conversa',
     },
@@ -135,7 +135,7 @@ const en: typeof pt = {
     chat: {
       channel: 'clips', you: 'you', kitty: 'mittens', bird: 'kiskadee', today: 'today at',
       asks: 'where is the video?',
-      refused: 'File too big', refusedText: 'This one is 409 MB. The limit is 20 MB.',
+      refused: 'File too big', refusedText: 'It is 409\u00a0MB. The limit is 20\u00a0MB.',
       typing: '{name} is typing…', typingBoth: 'Both are typing…',
       composer: 'Message #clips', restart: 'Start the chat over',
     },
