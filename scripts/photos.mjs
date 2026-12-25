@@ -106,7 +106,7 @@ for (const lang of ['pt', 'en']) {
   const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto(`${base}${lang === 'pt' ? '/' : '/en/'}`);
-  await page.addStyleTag({ content: '.motion, .hero .fine, .hero .get, body > header { display: none !important; } .hero { --h: 630px !important; } .hero .words { top: 150px !important; } .hero h1 { font-size: 66px !important; } .hero .lead { font-size: 27px !important; max-width: 17em !important; }' });
+  await page.addStyleTag({ content: '.motion, .hero .fine, .hero .get, body > header { display: none !important; } .hero { --h: 630px !important; } .hero .words { top: 150px !important; } .hero h1 { font-size: 53px !important; } .hero .lead { font-size: 27px !important; max-width: 17em !important; }' });
   await page.evaluate(() => dispatchEvent(new Event('resize')));
   await page.waitForTimeout(1500);
   await page.screenshot({ path: `${out}/share-${lang}.jpg`, type: 'jpeg', quality: 88 });

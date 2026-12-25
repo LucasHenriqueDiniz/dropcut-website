@@ -18,7 +18,7 @@ const pt = {
     sent: '19 MB, enviado',
     pause: 'Pausar a animação',
     play: 'Continuar a animação',
-    slot: 'Limite: 20 MB',
+    slot: 'Limite: 20\u00a0MB',
     app: 'Janela do DropCut com um vídeo de 409 MB aberto e a linha do tempo embaixo',
   },
   how: {
@@ -91,7 +91,7 @@ const en: typeof pt = {
     sent: '19 MB, sent',
     pause: 'Pause the animation',
     play: 'Resume the animation',
-    slot: 'Limit: 20 MB',
+    slot: 'Limit: 20\u00a0MB',
     app: 'The DropCut window with a 409 MB video open and the timeline below it',
   },
   how: {
