@@ -242,21 +242,3 @@ export function crab(g, x, y, s, t, card) {
   g.stroke();
   g.restore();
 }
-
-export function confetti(g, x, y, age, seed = 1) {
-  if (age <= 0 || age > 2.6) return;
-  const colors = [C.violet, C.sunny, C.mint, C.pave, C.tomato];
-  for (let i = 0; i < 46; i++) {
-    const a = -Math.PI / 2 + (((i * 73 + seed * 31) % 100) / 100 - 0.5) * 2.5;
-    const v = 420 + ((i * 47) % 100) * 5.4;
-    const px = x + Math.cos(a) * v * age;
-    const py = y + Math.sin(a) * v * age + 620 * age * age;
-    g.save();
-    g.translate(px, py);
-    g.rotate(age * (4 + (i % 5)) + i);
-    g.globalAlpha = clamp(lerp(1.4, 0, age / 2.6));
-    shape(g, colors[i % colors.length], () => g.roundRect(-9, -5, 18, 10, 3));
-    g.restore();
-  }
-  g.globalAlpha = 1;
-}

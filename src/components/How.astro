@@ -1,8 +1,7 @@
 ---
-import { copy, type Lang, type Look } from '../lib/copy';
-import Edge from './Edge.astro';
-interface Props { lang: Lang; look: Look }
-const { lang, look } = Astro.props;
+import { copy, type Lang } from '../lib/copy';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = copy[lang].how;
 // Where each step starts in the recording, in seconds, and which part of the
 // window a phone should look at: scale, then the point kept in the middle.
@@ -13,7 +12,6 @@ const chapters = [
 ];
 ---
 <section class="band how" id="how" data-how>
-  {look === 'beach' && <Edge {look} color="--how-bg" />}
   <h2>{t.title}</h2>
   <div class="stage">
     <div class="window">

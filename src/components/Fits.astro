@@ -1,14 +1,14 @@
 ---
-import { copy, type Lang, type Look } from '../lib/copy';
+import { copy, type Lang } from '../lib/copy';
 import { LENGTHS, SIZES, START, describe } from '../lib/fits';
 import Edge from './Edge.astro';
-interface Props { lang: Lang; look: Look }
-const { lang, look } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = copy[lang].fits;
 const first = describe(lang, 20, LENGTHS[START]);
 ---
 <section class="band fits" id="fits" data-fits data-lang={lang}>
-  <Edge {look} color="--fits-bg" />
+  <Edge color="--fits-bg" />
   <h2>{t.title} <output data-size-name>20 MB</output>?</h2>
   <div class="board">
     <div class="picture" style="--cut:50%">

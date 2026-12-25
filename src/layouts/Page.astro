@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { copy, pathOf, type Lang, type Look } from '../lib/copy';
+import { copy, pathOf, type Lang } from '../lib/copy';
 import { latestRelease } from '../lib/release';
 import Topbar from '../components/Topbar.astro';
 import How from '../components/How.astro';
@@ -9,13 +9,11 @@ import Fits from '../components/Fits.astro';
 import Download from '../components/Download.astro';
 import Faq from '../components/Faq.astro';
 
-interface Props { lang: Lang; look: Look }
-const { lang, look } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = copy[lang];
 const release = await latestRelease();
 const address = (path: string) => new URL(path, Astro.site).href;
-// Previews and the second look stay out of search engines.
-const hidden = look === 'press' || import.meta.env.PUBLIC_LIVE !== 'yes';
 const app = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -29,26 +27,25 @@ const app = {
 };
 ---
 <!doctype html>
-<html lang={t.html} data-look={look}>
+<html lang={t.html}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
-    {hidden && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={address(pathOf(lang, 'beach'))} />
+    <link rel="canonical" href={address(pathOf(lang))} />
     <link rel="alternate" hreflang="pt-BR" href={address('/')} />
     <link rel="alternate" hreflang="en" href={address('/en/')} />
     <link rel="alternate" hreflang="x-default" href={address('/en/')} />
     <link rel="icon" href="/favicon.png" type="image/png" />
-    <meta name="theme-color" content={look === 'beach' ? '#3a1147' : '#ffc928'} />
+    <meta name="theme-color" content="#ffc928" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DropCut" />
     <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
-    <meta property="og:url" content={address(pathOf(lang, 'beach'))} />
-    <meta property="og:image" content={address(`/share-${look}-${lang}.jpg`)} />
+    <meta property="og:url" content={address(pathOf(lang))} />
+    <meta property="og:image" content={address(`/share-${lang}.jpg`)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.hero.app} />
@@ -57,14 +54,14 @@ const app = {
   </head>
   <body>
     <a class="skip" href="#content">{t.skip}</a>
-    <Topbar {lang} {look} />
+    <Topbar {lang} />
     <main id="content">
       <slot />
-      <How {lang} {look} />
-      <Menu {lang} {look} />
-      <Fits {lang} {look} />
-      <Download {lang} {look} {release} />
-      <Faq {lang} {look} />
+      <How {lang} />
+      <Menu {lang} />
+      <Fits {lang} />
+      <Download {lang} {release} />
+      <Faq {lang} />
     </main>
     <script>import '../scripts/release';</script>
   </body>

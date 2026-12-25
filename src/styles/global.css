@@ -1,5 +1,4 @@
 @import '@fontsource-variable/figtree';
-@import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/anybody/wdth.css';
 
 :root {
@@ -16,20 +15,8 @@
   -webkit-text-size-adjust: 100%;
 }
 
-/* A summer evening by the sea. */
-[data-look='beach'] {
-  --display: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif;
-  --title-weight: 800;
-  --title-track: -0.035em;
-  --how-bg: #2a1a3e; --how-fg: #fff2d9; --how-hi: #ffc928;
-  --menu-bg: #ffb84d; --menu-fg: #2a1a3e;
-  --fits-bg: #0f6274; --fits-fg: #fff2d9; --fits-hi: #ffc928;
-  --get-bg: #b52a5c; --get-fg: #fff2d9;
-  --faq-bg: #fff2d9; --faq-fg: #2a1a3e;
-}
-
 /* A toy factory in primary colours. */
-[data-look='press'] {
+:root {
   --display: 'Anybody Variable', 'Figtree Variable', sans-serif;
   --title-weight: 850;
   --title-track: -0.03em;
@@ -63,17 +50,14 @@ h3 { font-size: 1.35rem; line-height: 1.2; font-weight: 750; }
 
 .get {
   display: inline-flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 28px 12px 22px;
-  border-radius: 22px; background: var(--sunny); color: var(--ink); font-size: 1.32rem; line-height: 1.15; font-weight: 800; text-decoration: none;
-  box-shadow: 0 7px 0 #b87800; transition: transform 0.14s, box-shadow 0.14s;
+  border-radius: 22px; background: #c92a18; color: #fff; font-size: 1.32rem; line-height: 1.15; font-weight: 800; text-decoration: none;
+  box-shadow: 0 7px 0 #7c1409; transition: transform 0.14s, box-shadow 0.14s;
 }
 .get svg { flex: none; width: 30px; height: 30px; }
 .get small { display: block; margin-top: 4px; font-size: 0.95rem; font-weight: 600; }
-[data-look='press'] .get { background: #c92a18; color: #fff; box-shadow: 0 7px 0 #7c1409; }
-[data-look='press'] .get:hover { box-shadow: 0 9px 0 #7c1409; }
-[data-look='press'] .get:active { box-shadow: 0 1px 0 #7c1409; }
-.get:hover { transform: translateY(-2px); box-shadow: 0 9px 0 #b87800; }
+.get:hover { transform: translateY(-2px); box-shadow: 0 9px 0 #7c1409; }
 .get:hover svg { animation: nudge 0.7s ease-in-out infinite alternate; }
-.get:active { transform: translateY(6px); box-shadow: 0 1px 0 #b87800; }
+.get:active { transform: translateY(6px); box-shadow: 0 1px 0 #7c1409; }
 @keyframes nudge { to { transform: translateY(4px); } }
 
 @media (max-width: 480px) {

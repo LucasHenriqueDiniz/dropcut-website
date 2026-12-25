@@ -5,7 +5,7 @@ import GetButton from './GetButton.astro';
 interface Props { lang: Lang; release: Release }
 const { lang, release } = Astro.props;
 const t = copy[lang].hero;
-const [bigSize, bigUnit, ...bigVerb] = t.press.title[0].split(' ');
+const [bigSize, bigUnit, ...bigVerb] = t.title[0].split(' ');
 const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) => `rotate(${(360 / teeth) * i}) translate(0 ${-r})`);
 ---
 <div class="scene">
@@ -21,8 +21,8 @@ const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) 
     </g>
   </svg>
   <div class="words">
-    <h1><span class="wide">{bigSize} {bigUnit}</span> <span class="verb">{bigVerb.join(' ')}</span> <span class="thin">{t.press.title[1]}</span></h1>
-    <p class="lead">{t.press.text}</p>
+    <h1><span class="wide">{bigSize} {bigUnit}</span> <span class="verb">{bigVerb.join(' ')}</span> <span class="thin">{t.title[1]}</span></h1>
+    <p class="lead">{t.text}</p>
     <GetButton {lang} {release} />
   </div>
   <div class="machine">

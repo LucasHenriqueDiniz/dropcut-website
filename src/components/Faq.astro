@@ -1,15 +1,15 @@
 ---
-import { copy, pathOf, type Lang, type Look } from '../lib/copy';
+import { copy, pathOf, type Lang } from '../lib/copy';
 import { REPO } from '../lib/release';
 import Closing from './Closing.astro';
 import Edge from './Edge.astro';
-interface Props { lang: Lang; look: Look }
-const { lang, look } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = copy[lang];
 const other = lang === 'pt' ? 'en' : 'pt';
 ---
 <section class="band faq">
-  <Edge {look} color="--faq-bg" />
+  <Edge color="--faq-bg" />
   <h2>{t.faq.title}</h2>
   <div class="list">
     {t.faq.items.map(([question, answer], i) => (
@@ -20,12 +20,12 @@ const other = lang === 'pt' ? 'en' : 'pt';
     ))}
   </div>
 </section>
-<Closing {look} />
+<Closing />
 <footer>
   <a href="https://lucashdo.com">{t.footer.by}</a>
   <a href={`https://github.com/${REPO}`}>{t.footer.code}</a>
   <a href={`https://github.com/${REPO}/issues`}>{t.footer.bug}</a>
-  <a href={pathOf(other, look)} lang={copy[other].html} hreflang={copy[other].html}>{t.other.label}</a>
+  <a href={pathOf(other)} lang={copy[other].html} hreflang={copy[other].html}>{t.other.label}</a>
 </footer>
 <style>
   .faq { padding-bottom: 40px; background: var(--faq-bg); color: var(--faq-fg); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 80px); align-items: start; }

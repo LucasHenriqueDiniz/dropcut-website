@@ -27,27 +27,12 @@ const base = `http://localhost:${server.address().port}`;
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 const report = [];
-const sections = [['como', '#how'], ['menu', '#menu'], ['cabe', '#fits'], ['baixar', '#download']];
-await mkdir(`${out}/compare`, { recursive: true });
 const scrollThrough = (page) => page.evaluate(async () => {
   for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 140)); }
   scrollTo(0, 0);
 });
 
-// The site as it is live, for the comparison.
-for (const [size, width, height] of [['1366', 1366, 768], ['390', 390, 780]]) {
-  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: size === '390' ? 2 : 1, isMobile: width < 821, hasTouch: width < 821 });
-  const page = await context.newPage();
-  await page.goto('https://dropcut.pages.dev/', { waitUntil: 'networkidle' }).catch(() => {});
-  await page.waitForTimeout(2500);
-  await page.screenshot({ path: `${out}/compare/hoje-topo-${size}.jpg`, type: 'jpeg', quality: 84 });
-  await scrollThrough(page);
-  await page.waitForTimeout(1200);
-  await page.screenshot({ path: `${out}/compare/hoje-pagina-${size}.jpg`, type: 'jpeg', quality: 80, fullPage: true });
-  await context.close();
-}
-
-for (const [name, url] of [['1-pt', '/'], ['2-pt', '/2/'], ['1-en', '/en/'], ['2-en', '/en/2/']]) {
+for (const [name, url] of [['pt', '/'], ['en', '/en/']]) {
   for (const [size, width, height] of [['1366', 1366, 650], ['390', 390, 780], ['1920', 1920, 950], ['360', 360, 640], ['820', 820, 1100]]) {
     const full = size === '1366' || size === '390';
     if (!full && name.endsWith('en')) continue;
@@ -71,19 +56,7 @@ for (const [name, url] of [['1-pt', '/'], ['2-pt', '/2/'], ['1-en', '/en/'], ['2
       });
       await page.waitForTimeout(1300);
       await page.evaluate(() => document.querySelector('[data-how] video').pause());
-      const option = { '1-pt': 'um', '2-pt': 'dois' }[name];
-      if (option) {
-        for (const [id, selector] of sections) {
-          await page.locator(selector).scrollIntoViewIfNeeded();
-          await page.waitForTimeout(id === 'como' ? 100 : 500);
-          await page.locator(selector).screenshot({ path: `${out}/compare/${option}-${id}-${size}.jpg`, type: 'jpeg', quality: 86 });
-        }
-        await page.evaluate(() => scrollTo(0, 0));
-        await page.waitForTimeout(400);
-        await page.screenshot({ path: `${out}/compare/${option}-topo-${size}.jpg`, type: 'jpeg', quality: 88 });
-      }
       await page.screenshot({ path: `${out}/${name}-${size}-page.jpg`, type: 'jpeg', quality: 84, fullPage: true });
-      if (option) await page.screenshot({ path: `${out}/compare/${option}-pagina-${size}.jpg`, type: 'jpeg', quality: 80, fullPage: true });
     }
     const facts = await page.evaluate(() => {
       const wide = [...document.querySelectorAll('body *')].filter((node) => {
@@ -105,7 +78,7 @@ for (const [name, url] of [['1-pt', '/'], ['2-pt', '/2/'], ['1-en', '/en/'], ['2
 const windows = [[360, 640], [390, 780], [761, 900], [821, 700], [900, 650], [1024, 600], [1024, 768], [1180, 820], [1280, 600], [1280, 720], [1366, 650], [1440, 780], [1536, 730], [1920, 950], [2560, 1300]];
 await mkdir(`${out}/windows`, { recursive: true });
 const legible = [];
-for (const [name, url] of [['1-pt', '/'], ['1-en', '/en/'], ['2-pt', '/2/'], ['2-en', '/en/2/']]) {
+for (const [name, url] of [['pt', '/'], ['en', '/en/']]) {
   for (const [width, height] of windows) {
     const context = await browser.newContext({ viewport: { width, height } });
     const page = await context.newPage();
@@ -155,18 +128,15 @@ for (const [name, url] of [['1-pt', '/'], ['1-en', '/en/'], ['2-pt', '/2/'], ['2
 await writeFile(`${out}/legible.json`, JSON.stringify(legible, null, 1));
 
 // The picture that chats show next to a link to the site.
-const pose = {
-  beach: '.hero { --h: 630px !important; } .hero .words { top: 104px !important; } .hero h1 { font-size: 54px !important; } .hero .lead { margin-top: 18px !important; font-size: 24px !important; max-width: 20em !important; }',
-  press: '.hero { --h: 630px !important; } .hero .words { top: 112px !important; } .hero .lead { font-size: 26px !important; max-width: 16em !important; } .hero .floor { font-size: 0 !important; }',
-};
-for (const [look, lang, url] of [['beach', 'pt', '/'], ['beach', 'en', '/en/'], ['press', 'pt', '/2/'], ['press', 'en', '/en/2/']]) {
+const pose = '.hero { --h: 630px !important; } .hero .words { top: 112px !important; } .hero .lead { font-size: 26px !important; max-width: 16em !important; } .hero .floor { font-size: 0 !important; }';
+for (const [lang, url] of [['pt', '/'], ['en', '/en/']]) {
   const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto(`${base}${url}`);
-  await page.addStyleTag({ content: `.motion, .hero .fine, .hero .get, .top nav { display: none !important; } ${pose[look]}` });
+  await page.addStyleTag({ content: `.motion, .hero .fine, .hero .get, .top nav { display: none !important; } ${pose}` });
   await page.evaluate(() => dispatchEvent(new Event('resize')));
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: `${out}/share-${look}-${lang}.jpg`, type: 'jpeg', quality: 88 });
+  await page.screenshot({ path: `${out}/share-${lang}.jpg`, type: 'jpeg', quality: 88 });
   await context.close();
 }
 for (const [width, height] of [[1366, 650], [390, 780]]) {

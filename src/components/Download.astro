@@ -1,14 +1,14 @@
 ---
-import { copy, type Lang, type Look } from '../lib/copy';
+import { copy, type Lang } from '../lib/copy';
 import { RELEASES, type Release } from '../lib/release';
 import Edge from './Edge.astro';
 import GetButton from './GetButton.astro';
-interface Props { lang: Lang; look: Look; release: Release }
-const { lang, look, release } = Astro.props;
+interface Props { lang: Lang; release: Release }
+const { lang, release } = Astro.props;
 const t = copy[lang].download;
 ---
 <section class="band download" id="download">
-  <Edge {look} color="--get-bg" />
+  <Edge color="--get-bg" />
   <div class="left">
     <h2>{t.title}</h2>
     <ul>{t.facts.map((fact) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 5 5L20 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>{fact}</li>)}</ul>
