@@ -87,7 +87,7 @@ const en: typeof pt = {
     beach: { title: ['Keep the good part.', 'Fit it in 20 MB.'], text: 'DropCut is a free Windows app. Pick the part and the size, and it gives you a video Discord accepts.' },
     press: { title: ['409 MB go in.', '19 MB come out.'], text: 'DropCut trims and compresses your video on your own PC. Free, for Windows, in the size Discord accepts.' },
     button: 'Download for Windows',
-    version: 'Version', systems: 'Windows 10 and 11',
+    version: 'Version', systems: 'Windows 10/11',
     warning: 'Windows will show a warning. Click “More info”, then “Run anyway”.',
     warningLink: 'Why?',
     sent: '19 MB, sent',

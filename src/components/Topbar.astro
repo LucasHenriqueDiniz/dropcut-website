@@ -24,4 +24,6 @@ const other = lang === 'pt' ? 'en' : 'pt';
   nav a:hover { background: rgb(255 255 255 / 0.18); }
   .lang { border: 2px solid currentColor; min-width: 52px; justify-content: center; }
   @media (max-width: 760px) { nav .wide { display: none; } }
+  /* On a short window the press reaches up to where these links are. */
+  @media (max-height: 720px) { :global([data-look='press']) .wide { display: none; } }
 </style>
