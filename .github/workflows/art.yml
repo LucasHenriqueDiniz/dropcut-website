@@ -1,0 +1,21 @@
+name: Art check
+on:
+  push:
+    branches: [feat/redesign-preview]
+permissions:
+  contents: read
+concurrency:
+  group: art-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --only-shell chromium
+      - run: node scripts/render-clip.mjs stills out 3 12 29.9 30.95 31.5 32.6 34 34.6 35.4 50
+      - uses: actions/upload-artifact@v4
+        with: { name: stills, path: out }
