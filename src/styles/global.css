@@ -1,6 +1,5 @@
 @import '@fontsource-variable/figtree';
 @import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource-variable/anybody/wdth.css';
 
 :root {
   --ink: #2a1a3e;
@@ -17,7 +16,7 @@
 }
 
 /* A summer evening by the sea. */
-[data-look='beach'] {
+:root {
   --display: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif;
   --title-weight: 800;
   --title-track: -0.035em;
@@ -25,18 +24,6 @@
   --menu-bg: #ffb84d; --menu-fg: #2a1a3e;
   --fits-bg: #0f6274; --fits-fg: #fff2d9; --fits-hi: #ffc928;
   --get-bg: #b52a5c; --get-fg: #fff2d9;
-  --faq-bg: #fff2d9; --faq-fg: #2a1a3e;
-}
-
-/* A toy factory in primary colours. */
-[data-look='press'] {
-  --display: 'Anybody Variable', 'Figtree Variable', sans-serif;
-  --title-weight: 850;
-  --title-track: -0.03em;
-  --how-bg: #1f3fe0; --how-fg: #fff2d9; --how-hi: #ffc928;
-  --menu-bg: #ff6b4a; --menu-fg: #2a1a3e;
-  --fits-bg: #2a1a3e; --fits-fg: #fff2d9; --fits-hi: #4fd1a5;
-  --get-bg: #ffc928; --get-fg: #2a1a3e;
   --faq-bg: #fff2d9; --faq-fg: #2a1a3e;
 }
 
@@ -68,9 +55,6 @@ h3 { font-size: 1.35rem; line-height: 1.2; font-weight: 750; }
 }
 .get svg { flex: none; width: 30px; height: 30px; }
 .get small { display: block; margin-top: 4px; font-size: 0.95rem; font-weight: 600; }
-[data-look='press'] .get { background: #c92a18; color: #fff; box-shadow: 0 7px 0 #7c1409; }
-[data-look='press'] .get:hover { box-shadow: 0 9px 0 #7c1409; }
-[data-look='press'] .get:active { box-shadow: 0 1px 0 #7c1409; }
 .get:hover { transform: translateY(-2px); box-shadow: 0 9px 0 #b87800; }
 .get:hover svg { animation: nudge 0.7s ease-in-out infinite alternate; }
 .get:active { transform: translateY(6px); box-shadow: 0 1px 0 #b87800; }

@@ -1,12 +1,8 @@
 ---
-import type { Look } from '../lib/copy';
-interface Props { look: Look; color: string }
-const { look, color } = Astro.props;
-// Copacabana waves for the beach, conveyor teeth for the factory.
-const teeth = Array.from({ length: 24 }, (_, i) => `M${i * 60 + 6} 64V26q0-16 16-16h16q16 0 16 16V64z`).join('');
+// The waves of Copacabana.
+interface Props { color: string }
+const { color } = Astro.props;
 ---
 <svg class="edge" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" style={`color:var(${color})`}>
-  {look === 'beach'
-    ? <path fill="currentColor" d="M0 40C120 4 240 4 360 34s240 30 360 0 240-30 360 0 240 30 360-6V64H0z" />
-    : <path fill="currentColor" d={teeth} />}
+  <path fill="currentColor" d="M0 40C120 4 240 4 360 34s240 30 360 0 240-30 360 0 240 30 360-6V64H0z" />
 </svg>

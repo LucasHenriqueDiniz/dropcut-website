@@ -195,54 +195,6 @@ export function drawCapybara(g, { x, y, scale = 1, t, rot = 0, crouch = 0, joy =
   g.restore();
 }
 
-/** A crab holding up its score. */
-export function crab(g, x, y, s, t, card) {
-  g.save();
-  g.translate(x, y - Math.abs(Math.sin(t * 7)) * 14 * s);
-  g.scale(s, s);
-  if (card) {
-    g.save();
-    g.translate(0, -92);
-    g.rotate(Math.sin(t * 6) * 0.08);
-    shape(g, C.ink, () => g.roundRect(-5, 0, 10, 60, 4));
-    shape(g, '#fff', () => g.roundRect(-46, -58, 92, 68, 14));
-    g.fillStyle = C.ink;
-    g.font = '900 52px Anybody, "Arial Black", sans-serif';
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.fillText(card, 0, -22);
-    g.restore();
-  }
-  g.strokeStyle = '#c42f22';
-  g.lineWidth = 8;
-  g.lineCap = 'round';
-  for (const side of [-1, 1]) {
-    for (const k of [0, 1, 2]) {
-      g.beginPath();
-      g.moveTo(side * 34, -20 + k * 5);
-      g.quadraticCurveTo(side * (58 + k * 4), -26 + k * 8, side * (62 - k * 6), 2);
-      g.stroke();
-    }
-    g.beginPath();
-    g.moveTo(side * 36, -34);
-    g.quadraticCurveTo(side * 62, -48, side * (card ? 26 : 56), -74);
-    g.stroke();
-    shape(g, C.tomato, () => g.arc(side * (card ? 22 : 58), -80, 16, 0, TAU));
-  }
-  shape(g, C.tomato, () => g.ellipse(0, -28, 48, 30, 0, 0, TAU));
-  for (const side of [-1, 1]) {
-    shape(g, C.tomato, () => g.roundRect(side * 15 - 4, -70, 8, 24, 4));
-    shape(g, '#fff', () => g.arc(side * 15, -72, 10, 0, TAU));
-    shape(g, C.ink, () => g.arc(side * 15 + 2, -72, 5, 0, TAU));
-  }
-  g.strokeStyle = C.ink;
-  g.lineWidth = 4;
-  g.beginPath();
-  g.arc(0, -28, 13, 0.25, Math.PI - 0.25);
-  g.stroke();
-  g.restore();
-}
-
 export function confetti(g, x, y, age, seed = 1) {
   if (age <= 0 || age > 2.6) return;
   const colors = [C.violet, C.sunny, C.mint, C.pave, C.tomato];

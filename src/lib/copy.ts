@@ -1,5 +1,4 @@
 export type Lang = 'pt' | 'en';
-export type Look = 'beach' | 'press';
 
 const pt = {
   html: 'pt-BR',
@@ -9,8 +8,8 @@ const pt = {
   other: { label: 'English', short: 'EN' },
   nav: { how: 'Como funciona', fits: 'Quanto cabe', download: 'Baixar' },
   hero: {
-    beach: { title: ['Corta a parte boa.', 'Cabe em 20 MB.'], text: 'DropCut é um programa grátis para Windows. Você escolhe o trecho e o tamanho, e ele entrega um vídeo que o Discord aceita.' },
-    press: { title: ['409 MB entram.', '19 MB saem.'], text: 'DropCut corta e comprime o seu vídeo no próprio PC. Grátis, para Windows, no tamanho que o Discord aceita.' },
+    title: ['Corta a parte boa.', 'Cabe em 20 MB.'],
+    text: 'DropCut é um programa grátis para Windows. Você escolhe o trecho e o tamanho, e ele entrega um vídeo que o Discord aceita.',
     button: 'Baixar para Windows',
     version: 'Versão', systems: 'Windows\u00a010\u00a0e\u00a011',
     warning: 'O Windows vai mostrar um aviso. Clique em “Mais informações” e “Executar assim mesmo”.',
@@ -84,8 +83,8 @@ const en: typeof pt = {
   other: { label: 'Português', short: 'PT' },
   nav: { how: 'How it works', fits: 'What fits', download: 'Download' },
   hero: {
-    beach: { title: ['Keep the good part.', 'Fit it in 20 MB.'], text: 'DropCut is a free Windows app. Pick the part and the size, and it gives you a video Discord accepts.' },
-    press: { title: ['409 MB go in.', '19 MB come out.'], text: 'DropCut trims and compresses your video on your own PC. Free, for Windows, in the size Discord accepts.' },
+    title: ['Keep the good part.', 'Fit it in 20 MB.'],
+    text: 'DropCut is a free Windows app. Pick the part and the size, and it gives you a video Discord accepts.',
     button: 'Download for Windows',
     version: 'Version', systems: 'Windows\u00a010/11',
     warning: 'Windows will show a warning. Click “More info”, then “Run anyway”.',
@@ -153,5 +152,5 @@ const en: typeof pt = {
 
 export const copy = { pt, en };
 
-/** Addresses of the two languages. The second look only exists in the preview. */
-export const pathOf = (lang: Lang, look: Look) => `${lang === 'en' ? '/en/' : '/'}${look === 'press' ? '2/' : ''}`;
+/** Addresses of the two languages. */
+export const pathOf = (lang: Lang) => (lang === 'en' ? '/en/' : '/');

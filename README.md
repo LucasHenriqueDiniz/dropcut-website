@@ -2,7 +2,7 @@
 
 The page at [dropcut.pages.dev](https://dropcut.pages.dev). The app itself lives in [dropcut](https://github.com/LucasHenriqueDiniz/dropcut).
 
-Static [Astro](https://astro.build), in Portuguese (`/`) and English (`/en/`). While the design is being chosen there are two versions of the first screen: `/` and `/2/`.
+Static [Astro](https://astro.build), in Portuguese (`/`) and English (`/en/`).
 
 ```bash
 npm ci
@@ -28,4 +28,4 @@ npm run build
 npx wrangler pages deploy dist --project-name dropcut --branch <name>
 ```
 
-Previews ask search engines to stay out. The live site is built with `PUBLIC_LIVE=yes npm run build` and deployed with `--branch main`.
+Cloudflare asks search engines to stay out of previews. The live site is the same build deployed with `--branch main`.

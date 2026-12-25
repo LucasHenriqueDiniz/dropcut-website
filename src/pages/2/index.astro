@@ -1,7 +1,0 @@
----
-import Page from '../../layouts/Page.astro';
-import Hero from '../../components/Press.astro';
-import { latestRelease } from '../../lib/release';
-const release = await latestRelease();
----
-<Page lang="pt" look="press"><Hero lang="pt" {release} /></Page>
