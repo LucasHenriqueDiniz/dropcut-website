@@ -147,7 +147,7 @@ const files = Object.keys(FILES) as FileId[];
   .queue { position: absolute; left: 0; bottom: calc(11 * var(--u)); z-index: 3; padding: calc(2 * var(--u)) calc(13 * var(--u)); border-radius: calc(10 * var(--u)); background: var(--cream); font-weight: 800; }
   .queue:empty { display: none; }
 
-  .try { position: absolute; left: 0; bottom: calc(var(--belt) + (58 * var(--u) - 46px) / 2); display: inline-flex; align-items: center; gap: 9px; max-width: calc(400 * var(--u)); height: 46px; padding: 0 16px 0 10px; border: 0; border-radius: 15px; background: var(--ink); color: var(--cream); font-size: max(14px, 0.92em); font-weight: 700; line-height: 1.15; text-align: left; text-wrap: balance; }
+  .try { position: absolute; left: 0; --h: max(46px, calc(46 * var(--u))); bottom: calc(var(--belt) + (58 * var(--u) - var(--h)) / 2); display: inline-flex; align-items: center; gap: 9px; max-width: calc(400 * var(--u)); height: var(--h); padding: 0 16px 0 10px; border: 0; border-radius: 15px; background: var(--ink); color: var(--cream); font-size: max(14px, 0.92em); font-weight: 700; line-height: 1.15; text-align: left; text-wrap: balance; }
   .try svg { flex: none; width: 26px; height: 26px; color: var(--ink); }
   .try:hover { background: #45305f; }
   .try .with-finger { display: none; }
