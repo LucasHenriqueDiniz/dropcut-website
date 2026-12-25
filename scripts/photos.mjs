@@ -52,7 +52,7 @@ for (const [name, url] of [['pt', '/'], ['en', '/en/']]) {
     if (full) {
       await scrollThrough(page);
       await page.waitForTimeout(600);
-      await page.evaluate(() => document.querySelector('[data-extras]').pause());
+      await page.evaluate(() => document.querySelectorAll('video').forEach((film) => film.pause()));
       await page.screenshot({ path: `${out}/${name}-${size}-page.jpg`, type: 'jpeg', quality: 84, fullPage: true });
     }
     const facts = await page.evaluate(() => {

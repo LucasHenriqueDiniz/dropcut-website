@@ -18,7 +18,7 @@ const t = copy[lang].menu;
   </div>
   <div class="shots">
     <img class="explorer" src={`/app/menu-${lang}.webp`} width="780" height="768" loading="lazy" alt={t.menuAlt} />
-    <img class="small" src={`/app/small-${lang}.webp`} width="1517" height="949" loading="lazy" alt={t.windowAlt} />
+    <video class="small" data-recording src={`/app/small-${lang}.mp4`} poster={`/app/small-${lang}.jpg`} width="960" height="360" muted loop playsinline preload="none" aria-label={t.windowAlt}></video>
     <p class="note">{t.note}</p>
   </div>
 </section>
@@ -36,10 +36,11 @@ const t = copy[lang].menu;
   li strong { display: block; font-size: 1.3rem; line-height: 1.25; }
   .shots { position: relative; }
   .explorer { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 5px var(--ink), 0 20px 0 -4px rgb(11 28 122 / 0.6); }
-  .small { position: absolute; right: -3%; bottom: 58px; width: 46%; height: auto; border-radius: 16px; box-shadow: 0 0 0 4px var(--ink), 0 14px 0 -5px rgb(42 26 62 / 0.5); rotate: -2deg; }
+  .small { position: absolute; right: -3%; bottom: 62px; width: 62%; height: auto; border-radius: 16px; box-shadow: 0 0 0 4px var(--ink), 0 14px 0 -5px rgb(42 26 62 / 0.5); rotate: -2deg; }
   .note { margin-top: 34px; font-size: 0.98rem; opacity: 0.88; }
   @media (max-width: 900px) {
     .where { grid-template-columns: 1fr; }
-    .small { width: 58%; bottom: 74px; }
+    .small { width: 74%; bottom: 82px; }
   }
 </style>
+<script>import '../scripts/films';</script>

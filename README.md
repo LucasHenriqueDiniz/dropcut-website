@@ -18,7 +18,7 @@ npm run build
 - `src/lib/release.ts`: finds the newest installer. The build stores its address, version and size, and the browser asks GitHub again. A new release needs no change here.
 - `src/lib/planner.ts`: the size planner of the app, ported from `quality.rs`. `tests/planner.json` holds answers recorded from the app, and the test compares both.
 - `src/scripts/press.ts` and `chat.ts`: the first screen. `src/lib/chatter.ts` has the files of the folder and what the friends answer.
-- `public/app/` and `public/fits/`: recordings and files made by the real app on a Windows machine. The clips in `fits/` are five seconds of a game by the author of DropCut, saved with the bitrate of a longer video. The number in the name is how many seconds fit in 20 MB at that bitrate.
+- `public/app/` and `public/fits/`: photos, recordings and files made by the real app on a Windows machine. When a screen of the app changes, these change too. The clips in `fits/` are five seconds of a game by the author of DropCut, saved with the bitrate of a longer video. The number in the name is how many seconds fit in 20 MB at that bitrate.
 
 ## Publishing
 
