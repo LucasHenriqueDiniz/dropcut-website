@@ -1,0 +1,137 @@
+---
+import type { Lang } from '../lib/copy';
+import { copy } from '../lib/copy';
+import { BITRATES, PATHS, guides } from '../lib/guides';
+import { articleData } from '../lib/data';
+import { REPO, latestRelease } from '../lib/release';
+import Base from './Base.astro';
+import Edge from '../components/Edge.astro';
+import GetButton from '../components/GetButton.astro';
+import HowtoHero from '../components/HowtoHero.astro';
+import Menu from '../components/Menu.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = guides[lang].howto;
+const release = await latestRelease();
+const image = `/share-howto-${lang}.jpg`;
+const number = (value: number) => value.toLocaleString(copy[lang].html);
+const length = (seconds: number) => (seconds < 60 ? `${seconds} s` : `${seconds / 60} min`);
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: t.title,
+  inLanguage: copy[lang].html,
+  tool: [{ '@type': 'HowToTool', name: 'DropCut' }],
+  step: [t.dropBefore, ...copy[lang].menu.steps[0]].map(([name, text], i) => ({ '@type': 'HowToStep', position: i + 1, name, text })),
+};
+---
+<Base {lang} title={t.title} description={t.description} paths={PATHS.howto} {image} imageAlt={t.h1.join(' ')} kind="article" last="--get-bg" data={articleData('howto', lang, image, [howTo])}>
+  <HowtoHero {lang} />
+
+  <Menu {lang} title={t.drop}>
+    <p class="install" slot="before"><a href="#get"><strong>{t.dropBefore[0]}</strong></a> {t.dropBefore[1]}</p>
+  </Menu>
+
+  <section class="band hand" id="handbrake">
+    <Edge color="--extras-bg" />
+    <div class="shot"><div><img src={`/app/handbrake-${lang}.webp`} width="1110" height="650" loading="lazy" alt={t.photoAlt} /><i aria-hidden="true"></i></div></div>
+    <div class="text">
+      <h2>{t.hand}</h2>
+      <p>{t.handText}</p>
+      <ol>{t.steps.map(([title, text], i) => <li><b aria-hidden="true">{i + 1}</b><span><strong>{i === 0 ? <a href="https://handbrake.fr/downloads.php">{title}</a> : title}</strong>{text}</span></li>)}</ol>
+    </div>
+    <div class="rates">
+      <table>
+        <caption>{t.rates}</caption>
+        <thead><tr>{t.ratesHead.map((name) => <th scope="col">{name}</th>)}</tr></thead>
+        <tbody>{BITRATES.map((row) => <tr><th scope="row">{length(row.seconds)}</th><td><b>{row.kbps}</b> kbps</td><td>{row.height}</td><td>{number(row.made)} MB</td></tr>)}</tbody>
+      </table>
+      <p>{t.ratesNote} {t.longer}</p>
+    </div>
+  </section>
+
+  <section class="band compare">
+    <Edge color="--fits-bg" />
+    <h2>{t.compare}</h2>
+    <table>
+      <thead><tr>{t.compareHead.map((name) => name ? <th scope="col">{name}</th> : <td></td>)}</tr></thead>
+      <tbody>{t.rows.map(([name, ...cells]) => <tr><th scope="row">{name}</th>{cells.map((cell, i) => <td data-name={t.compareHead[i + 1]}>{cell}</td>)}</tr>)}</tbody>
+    </table>
+  </section>
+
+  <section class="band worse" id="get">
+    <Edge color="--get-bg" />
+    <div>
+      <h2>{t.worse}</h2>
+      <dl>{t.worseItems.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+    </div>
+    <aside>
+      <GetButton {lang} {release} />
+      <p data-sha-block hidden={!release.sha}>{t.check} <code data-sha>{release.sha}</code></p>
+      <p>{t.checkHow} <code>Get-FileHash .\DropCut-setup.exe</code></p>
+      <p>{t.antivirus} <a href={`https://github.com/${REPO}/issues`}>{t.reportLink}</a></p>
+    </aside>
+  </section>
+</Base>
+<style>
+  .install { margin-top: 1.1rem; font-size: 1.14rem; }
+  .install a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+
+  .hand { background: var(--extras-bg); color: var(--extras-fg); display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px) clamp(32px, 5vw, 80px); align-items: center; }
+  .hand h2, .worse h2 { font-size: clamp(2rem, 3.8vw, 3.5rem); }
+  .hand .text { grid-row: span 2; }
+  .hand .text > p { margin-top: 1rem; font-size: 1.12rem; }
+  .shot { overflow: hidden; border-radius: 18px; box-shadow: 0 0 0 5px var(--ink), 0 20px 0 -4px rgb(42 26 62 / 0.3); }
+  .shot div { position: relative; }
+  .shot img { width: 100%; height: auto; }
+  /* Over the bitrate and the multi-pass box, which step 4 talks about. */
+  .shot i { position: absolute; left: 49.9%; top: 83%; width: 45.4%; height: 14.6%; border: 4px solid var(--tomato); border-radius: 12px; }
+  ol { margin-top: 1.6rem; display: grid; gap: 18px; }
+  ol li { display: flex; gap: 16px; align-items: flex-start; line-height: 1.4; font-size: 1.06rem; }
+  ol b { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: var(--ink); color: var(--sunny); font: 900 1.6rem/1 var(--display); }
+  ol strong { display: block; font-size: 1.24rem; line-height: 1.25; }
+  ol a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+  .rates { align-self: start; padding: clamp(20px, 2.6vw, 34px); border-radius: 32px; background: var(--ink); color: var(--cream); }
+  .rates table { width: 100%; border-collapse: collapse; }
+  caption { margin-bottom: 12px; font: 850 1.6rem/1.1 var(--display); text-align: left; }
+  .rates th, .rates td { padding: 11px 12px 11px 0; text-align: left; font-weight: 500; white-space: nowrap; }
+  .rates thead th { padding-top: 0; font-size: 0.98rem; white-space: normal; vertical-align: bottom; line-height: 1.2; }
+  .rates tbody tr { border-top: 2px solid rgb(255 255 255 / 0.16); font-size: 1.14rem; }
+  .rates tbody th { font-weight: 750; }
+  .rates td b { font: 900 1.4rem/1 var(--display); color: var(--sunny); }
+  .rates p { margin-top: 12px; }
+
+  .compare { background: var(--fits-bg); color: var(--fits-fg); }
+  .compare table { width: 100%; margin-top: clamp(22px, 3vw, 40px); border-collapse: separate; border-spacing: 10px; table-layout: fixed; line-height: 1.35; }
+  .compare th, .compare tbody td { padding: 14px 18px; border-radius: 16px; text-align: left; }
+  .compare thead th { background: rgb(255 255 255 / 0.14); font: 850 1.4rem/1.15 var(--display); }
+  .compare thead th:nth-child(2) { background: var(--sunny); color: var(--ink); }
+  .compare tbody th { padding-left: 0; font-size: 1.12rem; font-weight: 700; }
+  .compare tbody td { background: rgb(255 255 255 / 0.09); font-size: 1.06rem; }
+  .compare tbody td:nth-child(2) { background: #ffdfa6; color: var(--ink); font-weight: 650; }
+
+  .worse { padding-bottom: clamp(56px, 7vw, 100px); background: var(--get-bg); color: var(--get-fg); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  dl { margin-top: 1.8rem; display: grid; gap: 22px; }
+  dt { font-size: 1.3rem; font-weight: 750; line-height: 1.25; }
+  dd { margin-top: 4px; max-width: 34em; font-size: 1.12rem; }
+  aside { padding: clamp(24px, 3.4vw, 44px); border-radius: 36px; background: var(--cream); }
+  aside :global(.get) { width: 100%; justify-content: center; }
+  aside p { margin-top: 1.2rem; }
+  aside p a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+  code { display: block; margin-top: 8px; padding: 10px 14px; border-radius: 14px; background: rgb(42 26 62 / 0.09); font-size: 0.95rem; line-height: 1.45; overflow-wrap: anywhere; user-select: all; }
+  @media (max-width: 900px) {
+    .hand, .worse { grid-template-columns: 1fr; }
+    .hand .text { order: -1; grid-row: auto; }
+    /* Closer on a small screen, or nobody reads it. */
+    .shot div { width: 190%; margin: -48% 0 0 -90%; }
+    /* One card for each question, with the three answers inside. */
+    .compare table, .compare tbody, .compare tr, .compare tbody th, .compare tbody td { display: block; }
+    .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .compare tr { margin-top: 26px; }
+    .compare tbody th { padding: 0 0 10px; font-size: 1.24rem; }
+    .compare tbody td { display: grid; grid-template-columns: 7.4rem 1fr; gap: 12px; margin-top: 6px; padding: 11px 16px; }
+    .compare tbody td::before { content: attr(data-name); font-weight: 750; }
+  }
+  @media (max-width: 420px) { .rates th, .rates td { padding-right: 8px; } .rates tbody tr { font-size: 1.04rem; } .rates td b { font-size: 1.24rem; } }
+</style>

@@ -1,12 +1,10 @@
 import { copy, type Lang } from './copy';
-import { plan, type Source } from './planner';
+import { RECORDING, plan } from './planner';
 import levels from '../data/levels.json';
 
 export const SIZES = [10, 20, 50, 500];
 export const LENGTHS = [10, 20, 30, 45, 60, 90, 120, 180, 300, 420, 600, 900, 1200, 1800, 2700, 3600];
 export const START = LENGTHS.indexOf(90);
-/** The recording on the page. */
-export const RECORDING: Source = { height: 1080, fps: 30, aspect: 16 / 9 };
 
 export function describe(lang: Lang, size: number, seconds: number) {
   const t = copy[lang].fits;

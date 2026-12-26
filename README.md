@@ -4,7 +4,7 @@
 
 The page at **[dropcut.pages.dev](https://dropcut.pages.dev)**, where you squeeze the video yourself. The app it is about lives in [dropcut](https://github.com/LucasHenriqueDiniz/dropcut).
 
-Static [Astro](https://astro.build), in Portuguese (`/`) and English (`/en/`).
+Static [Astro](https://astro.build), in Portuguese (`/`) and English (`/en/`), with two guides in each language: the video limits of Discord, and how to compress a video on Windows.
 
 ## Running it
 
@@ -18,6 +18,7 @@ npm run build
 ## Where things are
 
 - `src/lib/copy.ts`: every text, in both languages.
+- `src/lib/guides.ts`: the texts, the addresses and the numbers of the two guides. The limits were read on the pages of Discord linked there. When they change, change `LIMITS` and the date in `CHECKED`, and `public/sitemap.xml`.
 - `src/scene/`: the capybara film, drawn in code. It is the sample video inside the app and the scenery of the page, so no image belongs to anyone else. `worker.js` is the capybara at the press.
 - `src/lib/release.ts`: finds the newest installer. The build stores its address, version and size, and the browser asks GitHub again. A new release needs no change here.
 - `src/lib/planner.ts`: the size planner of the app, ported from `quality.rs`. `tests/planner.json` holds answers recorded from the app, and the test compares both.

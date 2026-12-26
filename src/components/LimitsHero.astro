@@ -1,0 +1,79 @@
+---
+import { copy, type Lang } from '../lib/copy';
+import { CHECKED, SOURCES, checkedOn, guides, sizeName } from '../lib/guides';
+import Gears from './Gears.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = guides[lang].limits;
+const motion = copy[lang].hero;
+// Drawn to scale: the area of each film is its size.
+const films = [
+  { mb: 20, name: t.plans.free, thumb: 'capybara' },
+  { mb: 50, name: t.plans.basic, thumb: 'cat' },
+  { mb: 100, name: t.plans.level3, thumb: 'cake' },
+].map((film) => ({ ...film, part: Math.sqrt(film.mb / 1024) }));
+---
+<div class="scene">
+  <section class="hero" data-factory>
+    <Gears />
+    <div class="words">
+      <h1><span>{t.h1[0]}</span> <span class="answer">{t.h1[1]}</span></h1>
+      <p class="lead">{t.lead}</p>
+      <p class="checked"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 5 5L20 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg><span>{t.checked} <a href={SOURCES.files[lang]}><time datetime={CHECKED}>{checkedOn(lang)}</time></a></span></p>
+    </div>
+    <div class="stage" role="img" aria-label={t.scaleAlt}>
+      <canvas class="worker" data-worker width="512" height="716"></canvas>
+      <div class="giant"><b><span>{t.plans.nitro} {sizeName(1024)}</span></b></div>
+      <div class="row">
+        {films.map((film) => <div class="item" style={`--part:${film.part}`}><span>{film.name}<strong>{sizeName(film.mb)}</strong></span><i class={`film thumb-${film.thumb}`}><b></b></i></div>)}
+      </div>
+    </div>
+    <div class="belt" aria-hidden="true"></div>
+    <p class="scale">{t.scale}</p>
+  </section>
+  <button class="motion" type="button" data-pause={motion.pause} data-play={motion.play} aria-label={motion.pause}></button>
+</div>
+<style>
+  .hero { --u: clamp(0.7px, (100vw - 2 * var(--pad)) / 1200, 1.45px); --big: calc(610 * var(--u)); --belt: calc(56 * var(--u)); position: relative; isolation: isolate; overflow: hidden; min-height: calc(640 * var(--u)); background: var(--sunny); }
+  .words { position: relative; z-index: 3; width: 47%; padding: 96px 0 calc(var(--belt) + 268 * var(--u)) var(--pad); }
+  h1 { font-size: clamp(2rem, 3.7vw, 4.4rem); }
+  h1 span { display: block; }
+  .answer { margin-top: 0.12em; font-size: 1.14em; font-stretch: 60%; font-weight: 900; letter-spacing: 0; word-spacing: 0.06em; color: #b3200f; }
+  .lead { margin-top: 1rem; max-width: 33em; font-size: 1.14rem; font-weight: 550; line-height: 1.42; }
+  .checked { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 1.1rem; padding: 6px 18px 6px 14px; border-radius: 16px; background: var(--ink); color: var(--cream); font-weight: 650; line-height: 1.3; }
+  .checked svg { flex: none; width: 24px; height: 24px; color: var(--mint); }
+  .checked a { display: inline-block; padding: 11px 0; margin: -11px 0; white-space: nowrap; }
+  .stage { position: absolute; z-index: 2; right: var(--pad); bottom: calc(var(--belt) - 2px); width: var(--big); }
+  .giant, .film { background: radial-gradient(circle, var(--cream) 0 28%, transparent 31%) 0 0 / var(--hole) var(--edge) repeat-x, radial-gradient(circle, var(--cream) 0 28%, transparent 31%) 0 100% / var(--hole) var(--edge) repeat-x, var(--ink); }
+  .giant { --edge: calc(var(--big) * 0.085); --hole: calc(var(--big) * 0.0985); width: 100%; aspect-ratio: 104 / 74; padding: var(--edge) calc(var(--big) * 0.03); border-radius: calc(var(--big) * 0.05); translate: 0 calc(var(--thump, 0) * -3 * var(--u)); }
+  .giant b { display: block; height: 100%; padding: calc(16 * var(--u)) calc(20 * var(--u)); border-radius: calc(14 * var(--u)); background: url('/fits/original.jpg') center / cover; }
+  .giant span { font: 900 calc(58 * var(--u))/1 var(--display); color: var(--cream); -webkit-text-stroke: calc(12 * var(--u)) var(--ink); paint-order: stroke fill; }
+  .row { position: absolute; left: calc(26 * var(--u)); right: calc(26 * var(--u)); bottom: 0; display: flex; align-items: flex-end; gap: calc(22 * var(--u)); }
+  .item { display: grid; justify-items: center; gap: calc(8 * var(--u)); translate: 0 calc(var(--thump, 0) * -16 * var(--u)); }
+  .item span { padding: calc(7 * var(--u)) calc(12 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--cream); box-shadow: 0 0 0 calc(4 * var(--u)) var(--ink); font-size: max(13px, calc(16 * var(--u))); font-weight: 700; line-height: 1.1; text-align: center; }
+  .item strong { display: block; font: 900 1.5em/1.1 var(--display); white-space: nowrap; }
+  .film { --w: calc(var(--big) * var(--part)); --edge: calc(var(--w) * 0.12); --hole: calc(var(--w) * 0.14); display: block; width: var(--w); aspect-ratio: 104 / 74; padding: calc(var(--w) * 0.1) calc(var(--w) * 0.05); border-radius: calc(var(--w) * 0.11); outline: calc(4 * var(--u)) solid var(--cream); }
+  .film b { display: block; height: 100%; border-radius: calc(var(--w) * 0.05); background: var(--thumb) center / cover; }
+  .worker { position: absolute; right: calc(100% + 14 * var(--u)); bottom: calc(-7 * var(--u)); width: calc(186 * var(--u)); height: calc(260 * var(--u)); }
+  .belt { position: absolute; inset: auto 0 0; height: var(--belt); border: solid var(--ink); border-width: calc(7 * var(--u)) 0; background: repeating-linear-gradient(90deg, #4b3a63 0 8px, transparent 8px 64px) calc(var(--thump, 0) * 14px) 0, #33234b; }
+  .scale { position: absolute; z-index: 3; right: var(--pad); bottom: calc(14 * var(--u)); padding: 2px 14px; border-radius: 10px; background: var(--cream); font-weight: 750; }
+  @media (max-width: 900px) {
+    .hero { --u: calc((100vw - 40px) / 620); --belt: 44px; min-height: 0; padding-bottom: calc(620 * var(--u) * 0.72 + 40px + 184px); }
+    .words { width: auto; padding: 88px 20px 0; }
+    h1 { font-size: min(10.4vw, 4.4rem); line-height: 0.96; }
+    h1 span { font-stretch: 80%; }
+    .answer { font-stretch: 62%; }
+    .stage { right: 20px; }
+    .giant span { font-size: calc(74 * var(--u)); }
+    .row { gap: 12px; left: 14px; right: 10px; }
+    .item span { padding: 5px 8px; }
+    .worker { right: 20px; bottom: calc(100% - 4px); width: 128px; height: 179px; }
+    .scale { right: 20px; bottom: 8px; }
+  }
+</style>
+<style is:global>
+  .thumb-capybara { --thumb: url('/thumbs/capybara.jpg'); }
+  .thumb-cake { --thumb: url('/thumbs/cake.svg'); }
+  .thumb-cat { --thumb: url('/thumbs/cat.svg'); }
+</style>
+<script>import '../scripts/worker';</script>

@@ -1,0 +1,29 @@
+---
+import { copy, type Lang } from '../lib/copy';
+import { PATHS, guides } from '../lib/guides';
+import { REPO } from '../lib/release';
+import Closing from './Closing.astro';
+interface Props { lang: Lang; paths: Record<Lang, string>; color?: string }
+const { lang, paths, color } = Astro.props;
+const t = copy[lang];
+const g = guides[lang];
+const other = lang === 'pt' ? 'en' : 'pt';
+---
+<Closing {color} />
+<footer>
+  <nav aria-label="DropCut">
+    <a href={PATHS.limits[lang]}>{g.limits.nav}</a>
+    <a href={PATHS.howto[lang]}>{g.howto.nav}</a>
+    <a href="https://lucashdo.com">{t.footer.by}</a>
+    <a href={`https://github.com/${REPO}`}>{t.footer.code}</a>
+    <a href={`https://github.com/${REPO}/issues`}>{t.footer.bug}</a>
+    <a href={paths[other]} lang={copy[other].html} hreflang={copy[other].html}>{t.other.label}</a>
+  </nav>
+  <p>{g.by}</p>
+</footer>
+<style>
+  footer { padding: 18px var(--pad) 24px; background: var(--ink); color: var(--cream); text-align: center; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  p { margin-top: 6px; font-size: 0.98rem; opacity: 0.88; }
+</style>

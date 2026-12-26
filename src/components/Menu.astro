@@ -1,12 +1,13 @@
 ---
 import { copy, type Lang } from '../lib/copy';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; title?: string }
+const { lang, title } = Astro.props;
 const t = copy[lang].menu;
 ---
 <section class="band where" id="menu">
   <div class="text">
-    <h2>{t.title}</h2>
+    <h2>{title ?? t.title}</h2>
+    <slot name="before" />
     <div class="versions">
       {t.versions.map((version, i) => <label><input type="radio" name="windows" value={i} checked={i === 0} /><span>{version}</span></label>)}
     </div>
@@ -15,6 +16,7 @@ const t = copy[lang].menu;
         {steps.map(([title, text], n) => <li><b aria-hidden="true">{n + 1}</b><span><strong>{title}</strong>{text}</span></li>)}
       </ol>
     ))}
+    <slot />
   </div>
   <div class="shots">
     <div class="photo">

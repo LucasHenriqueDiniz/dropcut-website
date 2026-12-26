@@ -2,12 +2,44 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dropcut.pages.dev/</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dropcut.pages.dev/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://dropcut.pages.dev/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dropcut.pages.dev/en/" />
   </url>
   <url>
     <loc>https://dropcut.pages.dev/en/</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dropcut.pages.dev/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://dropcut.pages.dev/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dropcut.pages.dev/en/" />
+  </url>
+  <url>
+    <loc>https://dropcut.pages.dev/limite-de-video-do-discord/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dropcut.pages.dev/limite-de-video-do-discord/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dropcut.pages.dev/en/discord-video-size-limit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dropcut.pages.dev/en/discord-video-size-limit/" />
+  </url>
+  <url>
+    <loc>https://dropcut.pages.dev/en/discord-video-size-limit/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dropcut.pages.dev/limite-de-video-do-discord/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dropcut.pages.dev/en/discord-video-size-limit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dropcut.pages.dev/en/discord-video-size-limit/" />
+  </url>
+  <url>
+    <loc>https://dropcut.pages.dev/como-comprimir-video-para-discord/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dropcut.pages.dev/como-comprimir-video-para-discord/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dropcut.pages.dev/en/compress-video-for-discord-windows/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dropcut.pages.dev/en/compress-video-for-discord-windows/" />
+  </url>
+  <url>
+    <loc>https://dropcut.pages.dev/en/compress-video-for-discord-windows/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dropcut.pages.dev/como-comprimir-video-para-discord/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dropcut.pages.dev/en/compress-video-for-discord-windows/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dropcut.pages.dev/en/compress-video-for-discord-windows/" />
   </url>
 </urlset>

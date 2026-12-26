@@ -6,6 +6,8 @@ export interface Source { height: number; fps: number; aspect: number }
 export interface Plan { videoKbps: number; audioKbps: number; height: number; fps: number; fits: boolean }
 
 export const PHONE_OR_GAME: Source = { height: 1080, fps: 60, aspect: 16 / 9 };
+/** The recording on the page. */
+export const RECORDING: Source = { height: 1080, fps: 30, aspect: 16 / 9 };
 
 const MIN_VIDEO_KBPS = 16;
 const HEIGHTS = [1080, 900, 720, 600, 540, 480, 432, 360, 288, 240, 180];

@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { copy, type Lang } from '../lib/copy';
+import Topbar from '../components/Topbar.astro';
+import Foot from '../components/Foot.astro';
+
+interface Props {
+  lang: Lang; title: string; description: string;
+  /** The address of this page in each language. */
+  paths: Record<Lang, string>;
+  image: string; imageAlt: string;
+  /** Structured data, one object for each script. */
+  data: object[];
+  /** The colour of the last section, which the closing belt continues. */
+  last?: string;
+  kind?: 'website' | 'article';
+}
+const { lang, title, description, paths, image, imageAlt, data, last, kind = 'website' } = Astro.props;
+const address = (path: string) => new URL(path, Astro.site).href;
+---
+<!doctype html>
+<html lang={copy[lang].html}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={address(paths[lang])} />
+    <link rel="alternate" hreflang="pt-BR" href={address(paths.pt)} />
+    <link rel="alternate" hreflang="en" href={address(paths.en)} />
+    <link rel="alternate" hreflang="x-default" href={address(paths.en)} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#ffc928" />
+    <meta property="og:type" content={kind} />
+    <meta property="og:site_name" content="DropCut" />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={address(paths[lang])} />
+    <meta property="og:image" content={address(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {data.map((item) => <script type="application/ld+json" is:inline set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#content">{copy[lang].skip}</a>
+    <Topbar {lang} {paths} />
+    <main id="content"><slot /></main>
+    <Foot {lang} {paths} color={last} />
+    <script>import '../scripts/release';</script>
+  </body>
+</html>
