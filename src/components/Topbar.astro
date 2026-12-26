@@ -16,7 +16,7 @@ const here = (path: string) => (paths[lang] === path ? 'page' : undefined);
     <a class="wide" href={at('menu')}>{t.nav.how}</a>
     <a class="wide" href={at('fits')}>{t.nav.fits}</a>
     {(['limits', 'howto'] as const).map((id) => <a class="wide" href={PATHS[id][lang]} aria-current={here(PATHS[id][lang])}>{guides[lang][id].nav}</a>)}
-    <a class="lang" href={paths[other]} hreflang={copy[other].html} lang={copy[other].html} aria-label={t.other.label}>{t.other.short}</a>
+    <a class="lang" href={paths[other]} hreflang={copy[other].html} lang={copy[other].html} aria-label={`${t.other.short}, ${t.other.label}`}>{t.other.short}</a>
   </nav>
 </header>
 <style>

@@ -47,8 +47,8 @@ export function longest(mb: number, height: number) {
 // Run on a Windows machine with HandBrake 1.12: a moving, grainy recording of each
 // length, average bitrate, multi-pass. `made` is what came out, in MB.
 export const BITRATES = [
-  { seconds: 30, kbps: 4800, height: '1080p', made: 0 },
-  { seconds: 60, kbps: 2350, height: '720p', made: 0 },
+  { seconds: 30, kbps: 4800, height: '1080p', made: 17.8 },
+  { seconds: 60, kbps: 2350, height: '720p', made: 18 },
   { seconds: 120, kbps: 1100, height: '720p', made: 0 },
   { seconds: 180, kbps: 650, height: '480p', made: 0 },
   { seconds: 300, kbps: 330, height: '480p', made: 0 },
