@@ -106,9 +106,9 @@ const pt = {
     steps: [
       ['Baixe em handbrake.fr', 'Ele também precisa do .NET Desktop Runtime 10, da Microsoft.'],
       ['Arraste o vídeo para a janela', 'Espere ele ler o arquivo.'],
-      ['Em “Dimensões”, mude o limite de resolução', 'Use o que está na tabela.'],
+      ['Em “Dimensões”, mude o “Limite de Resolução”', 'Use o que está na tabela.'],
       ['Em “Vídeo”, marque “Taxa de Bits Média”', 'Escreva o número da tabela e ligue “Codificação multipassos”.'],
-      ['Clique em “Iniciar Conversão”', 'Veja o tamanho do arquivo novo e arraste para a conversa.'],
+      ['Clique em “Iniciar Conversão”', 'O arquivo novo vai para a pasta de “Salvar Como”. Veja o tamanho e arraste para a conversa.'],
     ],
     rates: 'Para ficar abaixo de 20\u00a0MB',
     ratesHead: ['Vídeo de até', 'Taxa de bits', 'Resolução', 'Saiu com'],
@@ -191,9 +191,9 @@ const en: typeof pt = {
     steps: [
       ['Get it at handbrake.fr', 'It also needs the .NET Desktop Runtime 10, from Microsoft.'],
       ['Drag the video into the window', 'Wait until it reads the file.'],
-      ['In “Dimensions”, change the resolution limit', 'Use the one in the table.'],
+      ['In “Dimensions”, change the “Resolution Limit”', 'Use the one in the table.'],
       ['In “Video”, pick “Avg Bitrate”', 'Type the number from the table and turn on “Multi-Pass Encoding”.'],
-      ['Click “Start Encode”', 'Look at the size of the new file and drag it into the chat.'],
+      ['Click “Start Encode”', 'The new file goes to the folder in “Save As”. Look at its size and drag it into the chat.'],
     ],
     rates: 'To stay under 20\u00a0MB',
     ratesHead: ['Video of up to', 'Bitrate', 'Resolution', 'Came out with'],

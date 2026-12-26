@@ -34,7 +34,7 @@ const films = [
   <button class="motion" type="button" data-pause={motion.pause} data-play={motion.play} aria-label={motion.pause}></button>
 </div>
 <style>
-  .hero { --u: clamp(0.7px, (100vw - 2 * var(--pad)) / 1200, 1.45px); --big: calc(610 * var(--u)); --belt: calc(56 * var(--u)); position: relative; overflow: hidden; min-height: calc(640 * var(--u)); background: var(--sunny); }
+  .hero { --u: clamp(0.7px, (100vw - 2 * var(--pad)) / 1200, 1.45px); --big: calc(610 * var(--u)); --belt: calc(56 * var(--u)); position: relative; isolation: isolate; overflow: hidden; min-height: calc(640 * var(--u)); background: var(--sunny); }
   .words { position: relative; z-index: 3; width: 47%; padding: 96px 0 calc(var(--belt) + 268 * var(--u)) var(--pad); }
   h1 { font-size: clamp(2rem, 3.7vw, 4.4rem); }
   h1 span { display: block; }

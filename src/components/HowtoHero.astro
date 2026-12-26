@@ -35,7 +35,7 @@ const anchors = ['#menu', '#handbrake'];
   <button class="motion" type="button" data-pause={motion.pause} data-play={motion.play} aria-label={motion.pause}></button>
 </div>
 <style>
-  .hero { --u: clamp(0.62px, (100vw - 2 * var(--pad)) / 1200, 1.4px); --belt: calc(56 * var(--u)); position: relative; overflow: hidden; background: var(--sunny); }
+  .hero { --u: clamp(0.62px, (100vw - 2 * var(--pad)) / 1200, 1.4px); --belt: calc(56 * var(--u)); position: relative; isolation: isolate; overflow: hidden; background: var(--sunny); }
   .words { position: relative; z-index: 3; width: 54%; min-height: calc(600 * var(--u)); padding: 96px 0 calc(var(--belt) + 44px) var(--pad); }
   h1 { font-size: clamp(2rem, 3.9vw, 4.6rem); }
   h1 span { display: block; }
