@@ -32,5 +32,5 @@ test('a bigger limit takes a longer video, and a sharper picture a shorter one',
 });
 
 test('the bitrates of the table stay under 20 MB with the sound', () => {
-  for (const row of BITRATES) assert.ok(((row.kbps + 160) * row.seconds) / 8 / 1000 < 19.6 && row.made < 20, `${row.seconds}`);
+  for (const row of BITRATES) assert.ok(((row.kbps + 160) * row.seconds) / 8 / 1000 < 19.6 && row.made > 0 && row.made < 20, `${row.seconds}`);
 });
