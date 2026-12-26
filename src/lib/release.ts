@@ -23,7 +23,7 @@ export function readRelease(data: GithubRelease): Release | null {
 export const megabytes = (bytes: number) => Math.round(bytes / 1024 / 1024);
 
 /** Used when GitHub does not answer during the build. */
-const KNOWN: Release = { version: '0.2.3', url: INSTALLER, bytes: 33_385_623, sha: '' };
+const KNOWN: Release = { version: '0.3.0', url: INSTALLER, bytes: 33_311_014, sha: '04ddba1615fc6f740c4c03e66708f30648eecf5ac5b28f4c580031f98fe8bbbf' };
 
 let cached: Promise<Release> | undefined;
 export const latestRelease = () => (cached ??= fetch(LATEST, { headers: { 'user-agent': 'dropcut-website' }, signal: AbortSignal.timeout(10_000) })

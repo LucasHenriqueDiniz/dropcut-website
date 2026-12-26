@@ -15,7 +15,7 @@ const icons = [
 <section class="band extras" id="extras">
   <Edge color="--extras-bg" />
   <div class="window">
-    <video data-extras src={`/app/app-${lang}.mp4`} poster={`/app/app-${lang}.jpg`} width="1280" height="860" muted loop playsinline preload="none" aria-label={t.app}></video>
+    <video data-recording src={`/app/app-${lang}.mp4`} poster={`/app/app-${lang}.jpg`} width="1280" height="860" muted loop playsinline preload="none" aria-label={t.app}></video>
   </div>
   <div class="text">
     <h2>{t.title}</h2>
@@ -40,4 +40,3 @@ const icons = [
   .text > .note { margin-top: 1.6rem; font-size: 0.98rem; }
   @media (max-width: 900px) { .extras { grid-template-columns: 1fr; } .text { order: -1; } }
 </style>
-<script>import '../scripts/extras';</script>
