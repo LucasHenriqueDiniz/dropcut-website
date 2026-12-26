@@ -1,6 +1,5 @@
 import type { Lang } from './copy';
-import { plan } from './planner';
-import { RECORDING } from './fits';
+import { RECORDING, plan } from './planner.ts';
 
 // The two pages that answer what people search for. The limits were read on the
 // pages of Discord linked below. When one changes, change it here and in CHECKED.
