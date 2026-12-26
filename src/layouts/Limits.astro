@@ -1,6 +1,8 @@
 ---
 import type { Lang } from '../lib/copy';
-import { describe } from '../lib/fits';
+import { copy } from '../lib/copy';
+import { RECORDING, describe } from '../lib/fits';
+import { plan } from '../lib/planner';
 import { LIMITS, PATHS, SOURCES, guides, longest, sizeName } from '../lib/guides';
 import { articleData } from '../lib/data';
 import { latestRelease } from '../lib/release';
@@ -14,7 +16,10 @@ const { lang } = Astro.props;
 const t = guides[lang].limits;
 const release = await latestRelease();
 const image = `/share-limits-${lang}.jpg`;
-const looks = [30, 120, 300, 600].map((seconds) => describe(lang, 20, seconds));
+const looks = [30, 120, 300, 600].map((seconds) => {
+  const { height, fps } = plan(20, seconds, RECORDING);
+  return { ...describe(lang, 20, seconds), detail: copy[lang].fits.result(height, fps) };
+});
 const home = lang === 'pt' ? '/' : '/en/';
 ---
 <Base {lang} title={t.title} description={t.description} paths={PATHS.limits} {image} imageAlt={t.h1.join(' ')} kind="article" last="--extras-bg" data={articleData('limits', lang, image)}>
@@ -112,7 +117,8 @@ const home = lang === 'pt' ? '/' : '/en/';
     tbody tr { margin-top: 12px; padding: 18px 20px; border-radius: 24px; background: #1733bd; }
     tbody th, tbody td, .free th, .free td { padding: 0; background: none; }
     tbody td { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-top: 8px; text-align: right; }
-    tbody td::before { content: attr(data-name); text-align: left; font-weight: 500; }
-    .free { background: var(--sunny); }
+    tbody td::before { content: attr(data-name); white-space: normal; text-align: left; font-weight: 500; }
+    tbody .free { background: var(--sunny); }
+    tbody td { white-space: nowrap; }
   }
 </style>
