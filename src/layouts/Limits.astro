@@ -1,0 +1,118 @@
+---
+import type { Lang } from '../lib/copy';
+import { describe } from '../lib/fits';
+import { LIMITS, PATHS, SOURCES, guides, longest, sizeName } from '../lib/guides';
+import { articleData } from '../lib/data';
+import { latestRelease } from '../lib/release';
+import Base from './Base.astro';
+import Edge from '../components/Edge.astro';
+import GetButton from '../components/GetButton.astro';
+import LimitsHero from '../components/LimitsHero.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = guides[lang].limits;
+const release = await latestRelease();
+const image = `/share-limits-${lang}.jpg`;
+const looks = [30, 120, 300, 600].map((seconds) => describe(lang, 20, seconds));
+const home = lang === 'pt' ? '/' : '/en/';
+---
+<Base {lang} title={t.title} description={t.description} paths={PATHS.limits} {image} imageAlt={t.h1.join(' ')} kind="article" last="--extras-bg" data={articleData('limits', lang, image)}>
+  <LimitsHero {lang} />
+
+  <section class="band plans">
+    <h2>{t.table}</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr>{t.head.map((name) => <th scope="col">{name}</th>)}</tr></thead>
+        <tbody>
+          {LIMITS.map(({ id, mb, source }) => (
+            <tr class={id === 'free' ? 'free' : undefined}>
+              <th scope="row">{t.plans[id]}{t.details[id] && <small>{t.details[id]}</small>}</th>
+              <td data-name={t.head[1]}><b>{sizeName(mb)}</b></td>
+              <td data-name={t.head[2]}>{t.upTo} {longest(mb, 720)}</td>
+              <td data-name={t.head[3]}><a href={SOURCES[source][lang]}>{t.sources[source]}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">{t.note} {t.extra}</p>
+  </section>
+
+  <section class="band look">
+    <Edge color="--fits-bg" />
+    <h2>{t.look}</h2>
+    <p class="sub">{t.lookText}</p>
+    <ul>
+      {looks.map((look) => (
+        <li>
+          <div><img src={`/fits/${look.level}.jpg`} width="1280" height="720" loading="lazy" alt={`${t.lookAlt} ${look.length}`} /></div>
+          <p><strong>{look.length}</strong>{look.detail}</p>
+        </li>
+      ))}
+    </ul>
+    <p><a class="more" href={`${home}#fits`}>{t.lookLink}</a></p>
+  </section>
+
+  <section class="band facts">
+    <Edge color="--extras-bg" />
+    <div>
+      <h2>{t.facts}</h2>
+      <dl>{t.items.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+    </div>
+    <aside>
+      <h2>{t.next}</h2>
+      <p>{t.nextText}</p>
+      <a class="big" href={PATHS.howto[lang]}>{t.nextLink}</a>
+      <GetButton {lang} {release} />
+    </aside>
+  </section>
+</Base>
+<style>
+  .plans { padding-top: clamp(48px, 6vw, 88px); background: var(--menu-bg); color: var(--menu-fg); }
+  table { width: 100%; margin-top: clamp(22px, 3vw, 40px); border-collapse: separate; border-spacing: 0 10px; font-size: 1.12rem; }
+  thead th { padding: 0 22px 2px; font-weight: 650; text-align: left; }
+  tbody th, tbody td { padding: 15px 22px; background: #1733bd; text-align: left; vertical-align: middle; line-height: 1.35; }
+  tbody th { width: 38%; border-radius: 20px 0 0 20px; font-size: 1.22rem; font-weight: 750; }
+  tbody td:last-child { border-radius: 0 20px 20px 0; }
+  tbody small { display: block; margin-top: 3px; font-size: 1rem; font-weight: 450; }
+  tbody b { font: 900 1.7rem/1 var(--display); white-space: nowrap; }
+  tbody a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+  .free th, .free td { background: var(--sunny); color: var(--ink); }
+  .note { margin-top: 20px; max-width: 58em; }
+
+  .look { background: var(--fits-bg); color: var(--fits-fg); }
+  .sub { margin-top: 0.8rem; max-width: 40em; font-size: 1.14rem; }
+  .look ul { margin: clamp(22px, 3vw, 40px) 0 1.6rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+  .look li div { overflow: hidden; aspect-ratio: 4 / 3; border-radius: 24px; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.14); }
+  /* Close enough to see what the compression took away. */
+  .look img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; scale: 3.4; transform-origin: 55% 66%; }
+  .look li p { margin-top: 16px; line-height: 1.4; }
+  .look strong { display: block; font: 850 1.9rem/1.1 var(--display); color: var(--fits-hi); }
+  .more { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.14rem; font-weight: 700; }
+
+  .facts { padding-bottom: clamp(56px, 7vw, 100px); background: var(--extras-bg); color: var(--extras-fg); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .facts h2 { font-size: clamp(1.9rem, 3.4vw, 3.2rem); }
+  dl { margin-top: 1.8rem; display: grid; gap: 22px; }
+  dt { font-size: 1.3rem; font-weight: 750; line-height: 1.25; }
+  dd { margin-top: 4px; max-width: 34em; font-size: 1.12rem; }
+  aside { padding: clamp(24px, 3.4vw, 44px); border-radius: 36px; background: var(--cream); }
+  aside p { margin-top: 0.7rem; font-size: 1.14rem; }
+  .big { display: flex; align-items: center; justify-content: center; min-height: 64px; margin: 1.4rem 0 1rem; padding: 12px 24px; border-radius: 20px; background: #1f3fe0; color: #fff; font-size: 1.2rem; font-weight: 800; line-height: 1.2; text-align: center; text-decoration: none; box-shadow: 0 7px 0 #0b1c7a; transition: transform 0.14s, box-shadow 0.14s; }
+  .big:hover { transform: translateY(-2px); box-shadow: 0 9px 0 #0b1c7a; }
+  .big:active { transform: translateY(6px); box-shadow: 0 1px 0 #0b1c7a; }
+  aside :global(.get) { width: 100%; justify-content: center; }
+  @media (max-width: 900px) {
+    .facts { grid-template-columns: 1fr; }
+    .look ul { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
+    /* Each plan becomes a card, so nothing scrolls sideways. */
+    table, tbody, tbody tr, tbody th, tbody td { display: block; width: auto; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr { margin-top: 12px; padding: 18px 20px; border-radius: 24px; background: #1733bd; }
+    tbody th, tbody td, .free th, .free td { padding: 0; background: none; }
+    tbody td { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-top: 8px; text-align: right; }
+    tbody td::before { content: attr(data-name); text-align: left; font-weight: 500; }
+    .free { background: var(--sunny); }
+  }
+</style>

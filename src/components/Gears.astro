@@ -1,0 +1,17 @@
+---
+// The gears on the wall of the factory.
+const gear = (teeth: number, r: number) => Array.from({ length: teeth }, (_, i) => `rotate(${(360 / teeth) * i}) translate(0 ${-r})`);
+---
+<svg class="wall" viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <g fill="#f5b30a">
+    <g transform="translate(1130 330)"><g class="gear">{gear(12, 250).map((at) => <rect x="-34" y="-26" width="68" height="70" rx="14" transform={at} />)}<path fill-rule="evenodd" d="M-250 0a250 250 0 1 0 500 0a250 250 0 1 0-500 0M-150 0a150 150 0 1 0 300 0a150 150 0 1 0-300 0" /></g></g>
+    <g transform="translate(620 600)"><g class="gear back">{gear(9, 138).map((at) => <rect x="-26" y="-22" width="52" height="56" rx="12" transform={at} />)}<path fill-rule="evenodd" d="M-138 0a138 138 0 1 0 276 0a138 138 0 1 0-276 0M-66 0a66 66 0 1 0 132 0a66 66 0 1 0-132 0" /></g></g>
+  </g>
+</svg>
+<style>
+  .wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gear { animation: turn 40s linear infinite; }
+  .gear.back { animation-duration: 26s; animation-direction: reverse; }
+  @keyframes turn { to { rotate: 360deg; } }
+  :global(.off) .gear { animation-play-state: paused; }
+</style>

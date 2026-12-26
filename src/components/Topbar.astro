@@ -1,16 +1,22 @@
 ---
 import { copy, pathOf, type Lang } from '../lib/copy';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import { PATHS, guides } from '../lib/guides';
+interface Props { lang: Lang; paths: Record<Lang, string> }
+const { lang, paths } = Astro.props;
 const t = copy[lang];
 const other = lang === 'pt' ? 'en' : 'pt';
+const home = pathOf(lang);
+// On the home page the anchors stay on the page, so nothing loads again.
+const at = (id: string) => (paths[lang] === home ? `#${id}` : `${home}#${id}`);
+const here = (path: string) => (paths[lang] === path ? 'page' : undefined);
 ---
 <header class="top">
-  <a class="brand" href={pathOf(lang)}><img src="/favicon.png" width="40" height="40" alt="" />DropCut</a>
+  <a class="brand" href={home}><img src="/favicon.png" width="40" height="40" alt="" />DropCut</a>
   <nav>
-    <a class="wide" href="#menu">{t.nav.how}</a>
-    <a class="wide" href="#fits">{t.nav.fits}</a>
-    <a class="lang" href={pathOf(other)} hreflang={copy[other].html} lang={copy[other].html} aria-label={t.other.label}>{t.other.short}</a>
+    <a class="wide" href={at('menu')}>{t.nav.how}</a>
+    <a class="wide" href={at('fits')}>{t.nav.fits}</a>
+    {(['limits', 'howto'] as const).map((id) => <a class="wide" href={PATHS[id][lang]} aria-current={here(PATHS[id][lang])}>{guides[lang][id].nav}</a>)}
+    <a class="lang" href={paths[other]} hreflang={copy[other].html} lang={copy[other].html} aria-label={t.other.label}>{t.other.short}</a>
   </nav>
 </header>
 <style>
@@ -21,10 +27,11 @@ const other = lang === 'pt' ? 'en' : 'pt';
   nav { display: flex; align-items: center; gap: 6px; }
   nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 14px; font-weight: 700; text-decoration: none; }
   nav a:hover { background: rgb(255 255 255 / 0.18); }
+  nav [aria-current] { background: rgb(255 255 255 / 0.3); }
   .lang { min-width: 52px; justify-content: center; }
   .lang { border: 2px solid currentColor; }
   @media (max-width: 1100px) and (max-height: 700px) { nav .wide { display: none; } }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     nav .wide { display: none; }
   }
   nav { flex: 1; margin-left: clamp(8px, 2vw, 32px); }
