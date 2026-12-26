@@ -49,8 +49,8 @@ export function longest(mb: number, height: number) {
 export const BITRATES = [
   { seconds: 30, kbps: 4800, height: '1080p', made: 17.8 },
   { seconds: 60, kbps: 2350, height: '720p', made: 18 },
-  { seconds: 120, kbps: 1100, height: '720p', made: 0 },
-  { seconds: 180, kbps: 650, height: '480p', made: 0 },
+  { seconds: 120, kbps: 1100, height: '720p', made: 18.1 },
+  { seconds: 180, kbps: 650, height: '480p', made: 17.5 },
   { seconds: 300, kbps: 330, height: '480p', made: 0 },
 ];
 
@@ -110,8 +110,8 @@ const pt = {
       ['Em “Vídeo”, marque “Taxa de Bits Média”', 'Escreva o número da tabela e ligue “Codificação multipassos”.'],
       ['Clique em “Iniciar Conversão”', 'O arquivo novo vai para a pasta de “Salvar Como”. Veja o tamanho e arraste para a conversa.'],
     ],
-    rates: 'Para ficar abaixo de 20\u00a0MB',
-    ratesHead: ['Vídeo de até', 'Taxa de bits', 'Resolução', 'Saiu com'],
+    rates: 'Números para ficar abaixo de 20\u00a0MB',
+    ratesHead: ['Até', 'Taxa de bits', 'Resolução', 'Saiu com'],
     ratesNote: 'Testado no HandBrake 1.12, com o som em 160\u00a0kbps.',
     longer: 'Passou de 5 minutos? Corte, ou suba no YouTube como “não listado” e mande o link.',
     photoAlt: 'Janela do HandBrake na aba Vídeo, com a taxa de bits média em 2350 e a codificação multipassos ligada',
@@ -195,8 +195,8 @@ const en: typeof pt = {
       ['In “Video”, pick “Avg Bitrate”', 'Type the number from the table and turn on “Multi-Pass Encoding”.'],
       ['Click “Start Encode”', 'The new file goes to the folder in “Save As”. Look at its size and drag it into the chat.'],
     ],
-    rates: 'To stay under 20\u00a0MB',
-    ratesHead: ['Video of up to', 'Bitrate', 'Resolution', 'Came out with'],
+    rates: 'Numbers to stay under 20\u00a0MB',
+    ratesHead: ['Up to', 'Bitrate', 'Resolution', 'Came out with'],
     ratesNote: 'Tested in HandBrake 1.12, with the sound at 160\u00a0kbps.',
     longer: 'Longer than 5 minutes? Trim it, or upload it to YouTube as “unlisted” and send the link.',
     photoAlt: 'The HandBrake window on the Video tab, with the average bitrate at 2350 and multi-pass encoding turned on',
