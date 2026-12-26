@@ -1,8 +1,12 @@
 # DropCut website
 
-The page at [dropcut.pages.dev](https://dropcut.pages.dev). The app itself lives in [dropcut](https://github.com/LucasHenriqueDiniz/dropcut).
+<img src=".github/home.webp" alt="The site: a capybara at a press that squeezes a 409 MB video to 20 MB, beside a chat that refused the file" width="100%" />
+
+The page at **[dropcut.pages.dev](https://dropcut.pages.dev)**, where you squeeze the video yourself. The app it is about lives in [dropcut](https://github.com/LucasHenriqueDiniz/dropcut).
 
 Static [Astro](https://astro.build), in Portuguese (`/`) and English (`/en/`).
+
+## Running it
 
 ```bash
 npm ci
