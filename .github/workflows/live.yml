@@ -1,0 +1,19 @@
+name: The guides, in three browsers
+on: { push: { branches: ["check/guides"] } }
+permissions: { contents: read }
+concurrency: { group: guides, cancel-in-progress: true }
+jobs:
+  live:
+    strategy: { fail-fast: false, matrix: { engine: [chromium, firefox, webkit] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund && npm install --no-save --no-audit --no-fund axe-core@4
+      - run: npx playwright install --with-deps ${{ matrix.engine }} > /dev/null
+      - run: node live.mjs ${{ matrix.engine }} $(cat live.args)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "guides-${{ matrix.engine }}", path: out, compression-level: 0 }
