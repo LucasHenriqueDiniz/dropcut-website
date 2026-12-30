@@ -1,0 +1,10 @@
+---
+import { copy, type Lang } from '../lib/copy';
+import { downloadCount, formatCount } from '../lib/release';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const count = await downloadCount();
+const [before, after] = t.hero.downloads.split('{n}');
+---
+<p class="count">{before}<span data-downloads={count}>{formatCount(count, t.html)}</span>{after}</p>

@@ -8,8 +8,8 @@ const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 
 test('every guide is in the sitemap, with its two languages', () => {
   for (const paths of Object.values(PATHS)) {
     for (const path of Object.values(paths)) {
-      assert.equal(sitemap.split(`<loc>https://dropcut.pages.dev${path}</loc>`).length, 2, path);
-      assert.equal(sitemap.split(`href="https://dropcut.pages.dev${path}"`).length - 1 >= 2, true, path);
+      assert.equal(sitemap.split(`<loc>https://dropcut.lucashdo.com${path}</loc>`).length, 2, path);
+      assert.equal(sitemap.split(`href="https://dropcut.lucashdo.com${path}"`).length - 1 >= 2, true, path);
     }
   }
   assert.ok(sitemap.includes(`<lastmod>${CHECKED}</lastmod>`), 'the date of the sitemap follows the check');

@@ -1,7 +1,7 @@
 import { copy, type Lang } from './copy';
 import { CHECKED, PATHS, PUBLISHED, guides, type GuideId } from './guides';
 
-const SITE = 'https://dropcut.pages.dev';
+const SITE = 'https://dropcut.lucashdo.com';
 
 /** What search engines read about a guide: who wrote it, when, and where it sits. */
 export function articleData(id: GuideId, lang: Lang, image: string, more: object[] = []) {
