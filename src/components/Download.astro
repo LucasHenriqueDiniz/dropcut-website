@@ -3,6 +3,7 @@ import { copy, type Lang } from '../lib/copy';
 import { RELEASES, type Release } from '../lib/release';
 import Edge from './Edge.astro';
 import GetButton from './GetButton.astro';
+import DownloadCount from './DownloadCount.astro';
 interface Props { lang: Lang; release: Release }
 const { lang, release } = Astro.props;
 const t = copy[lang].download;
@@ -13,6 +14,7 @@ const t = copy[lang].download;
     <h2>{t.title}</h2>
     <ul>{t.facts.map((fact) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 5 5L20 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>{fact}</li>)}</ul>
     <GetButton {lang} {release} />
+    <DownloadCount {lang} />
   </div>
   <div class="warning" id="warning">
     <h3>{t.warnTitle}</h3>
@@ -27,6 +29,7 @@ const t = copy[lang].download;
   ul { margin: 1.7rem 0 2rem; display: grid; gap: 10px; font-size: 1.2rem; font-weight: 600; }
   ul li { display: flex; gap: 12px; align-items: center; }
   ul svg { flex: none; width: 26px; height: 26px; }
+  .left :global(.count) { margin-top: 1rem; font-weight: 600; }
   .warning { padding: clamp(24px, 3.4vw, 44px); border-radius: 36px; background: var(--cream); color: var(--ink); scroll-margin-top: 40px; }
   .warning h3 { font: var(--title-weight) clamp(1.6rem, 2.5vw, 2.2rem)/1.05 var(--display); letter-spacing: -0.02em; }
   .warning p { margin-top: 0.9rem; }
